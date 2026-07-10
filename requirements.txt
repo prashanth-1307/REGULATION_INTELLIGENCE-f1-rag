@@ -1,0 +1,19 @@
+# Core RAG pipeline
+PyMuPDF>=1.24          # PDF parsing with page numbers (imported as `fitz`)
+sentence-transformers>=3.0  # bge embedding models + cross-encoder rerankers
+qdrant-client>=1.9     # vector DB (local embedded mode — no Docker needed for dev)
+rank_bm25>=0.2.2       # sparse BM25 retrieval
+
+# Generation + evaluation
+requests               # Gemini REST calls (primary provider) + smoke tests
+anthropic>=0.40        # optional secondary provider (Claude)
+
+# API + notebooks (the web UI is a static file served by Flask)
+flask>=3.0             # REST API (/, /ingest, /query, /health)
+jupyter                # notebooks are the primary code artifact
+nbformat
+nbconvert
+
+# Utilities
+numpy
+tqdm

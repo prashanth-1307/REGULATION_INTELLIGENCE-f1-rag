@@ -1,0 +1,7 @@
+{
+ "pipeline": "hybrid+rerank",
+ "chunk_size": 512,
+ "hit_rate@5": 0.9744,
+ "mrr@5": 0.8491,
+ "n_questions": 78
+}

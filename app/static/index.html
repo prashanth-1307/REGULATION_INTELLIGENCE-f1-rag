@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REGSCAN — F1 2026 Regulation Intelligence</title>
+<style>
+  /* ── design tokens: pitch-black glacial palette ─────────────────────── */
+  :root{
+    --bg:#040507; --ice:#bfe3ff; --ice-dim:#7da8c8; --fg:#e8f2fa;
+    --dim:#5f7484; --glass:rgba(10,16,22,.55); --line:rgba(191,227,255,.14);
+    --mono:"SF Mono","Cascadia Code",ui-monospace,Menlo,monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%;overflow:hidden}
+  body{background:var(--bg);color:var(--fg);font-family:var(--mono);-webkit-font-smoothing:antialiased}
+  #scene{position:fixed;inset:0;z-index:0}
+  /* film grain + vignette, igloo-style atmosphere */
+  body::after{content:"";position:fixed;inset:0;z-index:2;pointer-events:none;
+    background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%)}
+
+  .label{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--dim)}
+
+  /* ── header ─────────────────────────────────────────────────────────── */
+  header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;
+    justify-content:space-between;align-items:center;padding:22px 28px}
+  .logo{font-size:13px;letter-spacing:.34em;color:var(--fg)}
+  .logo b{color:var(--ice)}
+  .status{display:flex;gap:26px;align-items:center}
+  .status .label b{color:var(--ice-dim);font-weight:400}
+  #uploadBtn{background:none;border:1px solid var(--line);color:var(--ice);
+    font:inherit;font-size:10px;letter-spacing:.28em;text-transform:uppercase;
+    padding:9px 16px;cursor:pointer;transition:.3s}
+  #uploadBtn:hover{background:rgba(191,227,255,.08);border-color:var(--ice-dim)}
+
+  /* ── hero ───────────────────────────────────────────────────────────── */
+  #hero{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:18px;pointer-events:none;
+    transition:opacity .8s,transform .8s}
+  #hero.gone{opacity:0;transform:translateY(-30px)}
+  #hero h1{font-size:clamp(26px,4.6vw,54px);font-weight:400;letter-spacing:.18em;text-align:center}
+  #hero h1 span{color:var(--ice)}
+  #hero p{max-width:520px;text-align:center;font-size:11px;line-height:1.9;
+    letter-spacing:.12em;color:var(--dim)}
+
+  /* ── conversation panel ─────────────────────────────────────────────── */
+  #feed{position:fixed;z-index:6;top:76px;bottom:120px;left:50%;transform:translateX(-50%);
+    width:min(780px,92vw);overflow-y:auto;display:flex;flex-direction:column;gap:18px;
+    scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding:8px 2px}
+  .turn{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);
+    padding:20px 22px;animation:rise .5s ease both}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1}}
+  .turn .q{color:var(--ice);font-size:13px;letter-spacing:.06em;margin-bottom:12px}
+  .turn .q::before{content:"▸ ";color:var(--dim)}
+  .turn .a{font-size:13px;line-height:1.85;color:var(--fg);white-space:pre-wrap;word-break:break-word}
+  .turn .a .cite{color:var(--ice);border-bottom:1px dotted var(--ice-dim);cursor:default}
+  .turn .meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .chip{font-size:10px;letter-spacing:.1em;color:var(--ice-dim);border:1px solid var(--line);
+    padding:5px 10px;cursor:pointer;transition:.25s;background:none;font-family:inherit}
+  .chip:hover{color:var(--ice);border-color:var(--ice-dim)}
+  .chip.model{color:var(--dim);cursor:default;border-style:dashed}
+  .excerpt{display:none;font-size:11px;line-height:1.75;color:var(--dim);
+    border-left:1px solid var(--line);padding:10px 0 10px 14px;margin-top:10px}
+  .excerpt.open{display:block}
+  .steps{font-size:10px;letter-spacing:.24em;color:var(--dim);text-transform:uppercase}
+  .steps b{color:var(--ice);font-weight:400}
+
+  /* ── input dock ─────────────────────────────────────────────────────── */
+  #dock{position:fixed;z-index:10;bottom:34px;left:50%;transform:translateX(-50%);
+    width:min(680px,92vw)}
+  #dock form{display:flex;background:var(--glass);border:1px solid var(--line);
+    backdrop-filter:blur(16px);transition:border-color .3s}
+  #dock form:focus-within{border-color:var(--ice-dim)}
+  #q{flex:1;background:none;border:none;outline:none;color:var(--fg);
+    font:inherit;font-size:13px;letter-spacing:.04em;padding:17px 20px}
+  #q::placeholder{color:var(--dim)}
+  #send{background:none;border:none;color:var(--ice);font:inherit;font-size:11px;
+    letter-spacing:.3em;padding:0 22px;cursor:pointer;text-transform:uppercase}
+  #dock .hint{text-align:center;margin-top:10px}
+
+  /* ── drop overlay + toast ───────────────────────────────────────────── */
+  #drop{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;
+    background:rgba(4,5,7,.88);backdrop-filter:blur(6px);
+    border:1px dashed var(--ice-dim);color:var(--ice);font-size:12px;letter-spacing:.3em}
+  #drop.on{display:flex}
+  #toast{position:fixed;z-index:60;top:70px;left:50%;transform:translate(-50%,-10px);
+    background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);
+    color:var(--ice);font-size:11px;letter-spacing:.14em;padding:12px 20px;
+    opacity:0;pointer-events:none;transition:.4s}
+  #toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<header>
+  <div class="logo"><b>REGSCAN</b>&nbsp;// F1·2026</div>
+  <div class="status">
+    <span class="label">corpus <b id="stChunks">—</b></span>
+    <span class="label">engine <b id="stModel">—</b></span>
+    <button id="uploadBtn">+ add pdf</button>
+    <input id="file" type="file" accept="application/pdf" hidden>
+  </div>
+</header>
+
+<div id="hero">
+  <h1>REGULATION <span>INTELLIGENCE</span></h1>
+  <p>hybrid retrieval · cross-encoder reranking · page-level citations —
+     over the FIA 2026 sporting, technical &amp; power-unit regulations.
+     drop any pdf to extend the corpus.</p>
+</div>
+
+<div id="feed"></div>
+
+<div id="dock">
+  <form id="ask">
+    <input id="q" autocomplete="off" spellcheck="false"
+           placeholder="ask the regulations — e.g. what is the pit lane speed limit?">
+    <button id="send" type="submit">run</button>
+  </form>
+  <div class="hint label">enter to query · drop pdf anywhere to ingest</div>
+</div>
+
+<div id="drop">RELEASE TO INGEST PDF</div>
+<div id="toast"></div>
+
+<!-- ── three.js glacial scene ─────────────────────────────────────────── -->
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+
+const canvas = document.getElementById('scene');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x040507, 0.14);
+const camera = new THREE.PerspectiveCamera(50, 1, .1, 100);
+camera.position.set(0, 0, 6);
+
+// the ice core: nested wireframe icosahedra, additively glowing
+const core = new THREE.Group();
+core.add(new THREE.Mesh(
+  new THREE.IcosahedronGeometry(1.7, 1),
+  new THREE.MeshBasicMaterial({color:0xbfe3ff, wireframe:true, transparent:true, opacity:.30})));
+core.add(new THREE.Mesh(
+  new THREE.IcosahedronGeometry(1.25, 0),
+  new THREE.MeshBasicMaterial({color:0x7da8c8, wireframe:true, transparent:true, opacity:.14})));
+core.add(new THREE.Mesh(
+  new THREE.IcosahedronGeometry(0.6, 0),
+  new THREE.MeshBasicMaterial({color:0xdff1ff, transparent:true, opacity:.05})));
+scene.add(core);
+
+// drifting particle field (snow / data dust)
+const N = 1600, pos = new Float32Array(N*3);
+for (let i=0;i<N*3;i++) pos[i] = (Math.random()-.5)*16;
+const pts = new THREE.Points(
+  new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(pos,3)),
+  new THREE.PointsMaterial({color:0x9fc8e8, size:.02, transparent:true, opacity:.55,
+                            blending:THREE.AdditiveBlending, depthWrite:false}));
+scene.add(pts);
+
+// mouse parallax — camera eases toward the pointer
+let mx=0, my=0;
+addEventListener('pointermove', e=>{
+  mx = (e.clientX/innerWidth - .5); my = (e.clientY/innerHeight - .5);
+});
+
+function resize(){
+  renderer.setSize(innerWidth, innerHeight, false);
+  camera.aspect = innerWidth/innerHeight;
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize); resize();
+
+let busy = 0;                       // >0 while a query is in flight → spin faster
+window.__setBusy = b => busy = b;
+const clock = new THREE.Clock();
+(function tick(){
+  const t = clock.getElapsedTime();
+  core.rotation.y = t * (.12 + busy*.7);
+  core.rotation.x = Math.sin(t*.21)*.25;
+  pts.rotation.y = -t*.014;
+  camera.position.x += (mx*1.4 - camera.position.x)*.04;
+  camera.position.y += (-my*1.0 - camera.position.y)*.04;
+  camera.lookAt(0,0,0);
+  renderer.render(scene, camera);
+  requestAnimationFrame(tick);
+})();
+</script>
+
+<!-- ── app logic (vanilla js) ─────────────────────────────────────────── -->
+<script>
+const $ = s => document.querySelector(s);
+const feed = $('#feed'), hero = $('#hero'), toast = $('#toast');
+
+function note(msg, ms=3200){
+  toast.textContent = msg; toast.classList.add('on');
+  setTimeout(()=>toast.classList.remove('on'), ms);
+}
+
+// header status from /health
+fetch('/health').then(r=>r.json()).then(h=>{
+  $('#stChunks').textContent = h.chunks + ' chunks';
+  $('#stModel').textContent = h.generation_enabled ? h.models[0] : 'retrieval-only';
+});
+
+// mark citations like [sporting_regulations, p.37] inside answers
+const CITE = /\[([a-z_0-9]+),\s*p\.(\d+)\]/g;
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+function typewrite(el, html, done){         // reveal pre-rendered html chunk-wise
+  const step = Math.max(2, Math.round(html.length/220));
+  let i = 0;
+  (function w(){
+    i = Math.min(html.length, i+step);
+    el.innerHTML = html.slice(0, i);
+    if (i < html.length) setTimeout(w, 12); else done && done();
+  })();
+}
+
+$('#ask').addEventListener('submit', async e=>{
+  e.preventDefault();
+  const q = $('#q').value.trim();
+  if (!q) return;
+  $('#q').value = '';
+  hero.classList.add('gone');
+  window.__setBusy(1);
+
+  const turn = document.createElement('div');
+  turn.className = 'turn';
+  turn.innerHTML = `<div class="q">${esc(q)}</div>
+                    <div class="steps">retrieving <b>▸</b> reranking <b>▸</b> generating<span id="dots"></span></div>`;
+  feed.appendChild(turn); feed.scrollTop = feed.scrollHeight;
+  const dots = turn.querySelector('#dots');
+  const anim = setInterval(()=>dots.textContent = '.'.repeat((dots.textContent.length+1)%4), 350);
+
+  try{
+    const r = await fetch('/query', {method:'POST',
+      headers:{'Content-Type':'application/json'}, body:JSON.stringify({question:q})});
+    const d = await r.json();
+    clearInterval(anim);
+    if (!r.ok) throw new Error(d.error || r.status);
+
+    const aHtml = d.answer
+      ? esc(d.answer).replace(CITE, (_,doc,p)=>`<span class="cite">[${doc}, p.${p}]</span>`)
+      : `<span style="color:var(--dim)">${esc(d.note || 'generation unavailable — showing sources only')}</span>`;
+
+    const srcChips = d.sources.map((s,i)=>
+      `<button class="chip" data-i="${i}">${s.doc} · p.${s.page}</button>`).join('');
+    const excerpts = d.sources.map((s,i)=>
+      `<div class="excerpt" data-i="${i}">score ${s.score} — ${esc(s.text)}…</div>`).join('');
+
+    turn.innerHTML = `<div class="q">${esc(q)}</div><div class="a"></div>
+      <div class="meta">${srcChips}${d.model ? `<span class="chip model">${esc(d.model)}</span>`:''}</div>
+      ${excerpts}`;
+    typewrite(turn.querySelector('.a'), aHtml);
+    turn.querySelectorAll('.chip[data-i]').forEach(ch=>ch.addEventListener('click', ()=>
+      turn.querySelector(`.excerpt[data-i="${ch.dataset.i}"]`).classList.toggle('open')));
+  }catch(err){
+    clearInterval(anim);
+    turn.innerHTML += `<div class="a" style="color:#e08a8a">error — ${esc(String(err.message||err))}</div>`;
+  }finally{
+    window.__setBusy(0);
+    feed.scrollTop = feed.scrollHeight;
+  }
+});
+
+// ── PDF ingest: button + drag-and-drop ─────────────────────────────────
+async function ingest(file){
+  if (!file || !file.name.toLowerCase().endsWith('.pdf')) return note('PDF FILES ONLY');
+  note(`INGESTING ${file.name.toUpperCase()} …`, 60000);
+  window.__setBusy(1);
+  const fd = new FormData(); fd.append('file', file);
+  try{
+    const r = await fetch('/ingest', {method:'POST', body:fd});
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error || r.status);
+    $('#stChunks').textContent = d.total_chunks + ' chunks';
+    note(`INGESTED — +${d.new_chunks} CHUNKS · CORPUS ${d.total_chunks}`);
+  }catch(err){ note('INGEST FAILED — ' + String(err.message||err)); }
+  finally{ window.__setBusy(0); }
+}
+$('#uploadBtn').addEventListener('click', ()=>$('#file').click());
+$('#file').addEventListener('change', e=>ingest(e.target.files[0]));
+
+const drop = $('#drop');
+let dragDepth = 0;
+addEventListener('dragenter', e=>{e.preventDefault(); if(++dragDepth) drop.classList.add('on');});
+addEventListener('dragover', e=>e.preventDefault());
+addEventListener('dragleave', e=>{e.preventDefault(); if(--dragDepth<=0){dragDepth=0;drop.classList.remove('on');}});
+addEventListener('drop', e=>{
+  e.preventDefault(); dragDepth=0; drop.classList.remove('on');
+  ingest(e.dataTransfer.files[0]);
+});
+</script>
+</body>
+</html>

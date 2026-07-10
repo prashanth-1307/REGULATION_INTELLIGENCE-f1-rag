@@ -1,0 +1,30 @@
+{
+  "data_dir": "data/raw",
+  "processed_dir": "data/processed",
+  "qdrant_path": "qdrant_storage",
+
+  "chunk_size_tokens": 512,
+  "chunk_overlap_tokens": 64,
+
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "embedding_dim": 384,
+  "embedding_query_prefix": "Represent this sentence for searching relevant passages: ",
+
+  "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+
+  "collection_name": "f1_regs_512",
+
+  "top_k_retrieval": 20,
+  "top_k_final": 5,
+  "rrf_k": 60,
+
+  "llm_provider": "gemini",
+  "gemini_models": [
+    "gemini-3.5-flash",
+    "gemini-3.1-flash-lite",
+    "gemini-3-flash",
+    "gemma-4-31b-it"
+  ],
+  "anthropic_model": "claude-opus-4-8",
+  "llm_max_tokens": 2048
+}

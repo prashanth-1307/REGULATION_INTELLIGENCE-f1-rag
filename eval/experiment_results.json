@@ -1,0 +1,58 @@
+[
+ {
+  "chunk_size": 512,
+  "strategy": "dense-only",
+  "hit_rate@5": 0.8717948717948718,
+  "mrr@5": 0.6670940170940172,
+  "s_per_query": 0.036867319009242915
+ },
+ {
+  "chunk_size": 512,
+  "strategy": "hybrid (RRF)",
+  "hit_rate@5": 0.9487179487179487,
+  "mrr@5": 0.7886752136752138,
+  "s_per_query": 0.004783321649600298
+ },
+ {
+  "chunk_size": 512,
+  "strategy": "hybrid + rerank",
+  "hit_rate@5": 0.9615384615384616,
+  "mrr@5": 0.8273504273504273,
+  "s_per_query": 0.4325241645177205
+ },
+ {
+  "chunk_size": 256,
+  "strategy": "dense-only",
+  "hit_rate@5": 0.8717948717948718,
+  "mrr@5": 0.6756410256410258,
+  "s_per_query": 0.004403844857827211
+ },
+ {
+  "chunk_size": 256,
+  "strategy": "hybrid (RRF)",
+  "hit_rate@5": 0.8717948717948718,
+  "mrr@5": 0.7508547008547009,
+  "s_per_query": 0.007834963309459196
+ },
+ {
+  "chunk_size": 256,
+  "strategy": "hybrid + rerank",
+  "hit_rate@5": 0.9487179487179487,
+  "mrr@5": 0.8188034188034188,
+  "s_per_query": 0.22825547670706725
+ },
+ {
+  "chunk_size": 512,
+  "strategy": "hybrid @20 (ceiling)",
+  "hit_rate@5": 0.9871794871794872,
+  "mrr@5": null,
+  "s_per_query": null
+ },
+ {
+  "chunk_size": 256,
+  "strategy": "hybrid @20 (ceiling)",
+  "hit_rate@5": 1.0,
+  "mrr@5": null,
+  "s_per_query": null
+ }
+]

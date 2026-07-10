@@ -1,0 +1,902 @@
+[
+ {
+  "id": "q001",
+  "question": "What is the speed limit in the pit lane during a Competition?",
+  "gold_answer": "80 km/h, imposed for the whole Competition (the Race Director may amend it).",
+  "source": "fia_2026_sporting_regulations.pdf",
+  "page": 10,
+  "verify_substring": "A speed limit of 80km/h will be imposed in the Pit Lane",
+  "answerable": true,
+  "category": "pit lane"
+ },
+ {
+  "id": "q002",
+  "question": "What helmet standards must team personnel working on a car in the pit lane meet during pit stops?",
+  "gold_answer": "Helmets meeting or exceeding ECE 22.05 (Europe), DOT (USA), or JIS T8133-2015 class 2 (Japan); eye protection is compulsory.",
+  "source": "fia_2026_sporting_regulations.pdf",
+  "page": 10,
+  "verify_substring": "ECE 22.05",
+  "answerable": true,
+  "category": "pit lane"
+ },
+ {
+  "id": "q003",
+  "question": "From what age are people allowed in the pit lane during sessions?",
+  "gold_answer": "No one under the age of 16 is permitted in the pit lane during sessions unless authorised by the FIA.",
+  "source": "fia_2026_sporting_regulations.pdf",
+  "page": 10,
+  "verify_substring": "no one under the age of 16 is permitted in the Pit Lane",
+  "answerable": true,
+  "category": "pit lane"
+ },
+ {
+  "id": "q004",
+  "question": "When is a driver judged to have left the track?",
+  "gold_answer": "When no part of the car remains in contact with the track; the white lines defining the track edges count as part of the track, the kerbs do not.",
+  "source": "fia_2026_sporting_regulations.pdf",
+  "page": 12,
+  "verify_substring": "white lines defining the track edges are considered to be part of the track",
+  "answerable": true,
+  "category": "track limits"
+ },
+ {
+  "id": "q005",
+  "question": "What safety equipment must drivers wear in every session?",
+  "gold_answer": "Flame-resistant clothing, helmets, and Frontal Head Restraints (FHR) as specified in the ISC.",
+  "source": "fia_2026_sporting_regulations.pdf",
+  "page": 12,
+  "verify_substring": "flame-resistant clothing, helmets, and Frontal Head Restraints",
+  "answerable": true,
+  "category": "safety"
+ },
+ {
+  "id": "q006",
+  "question": "What must a driver do to serve a 5-second time penalty?",
+  "gold_answer": "Enter the pit lane, stop in their Designated Pit Stop Position for at least five seconds, then re-join the session.",
+  "source": "fia_2026_sporting_regulations.pdf",
+  "page": 14,
+  "verify_substring": "stop in their Designated Pit Stop Position for at least five seconds",
+  "answerable": true,
+  "category": "penalties"
+ },
+ {
+  "id": "q007",
+  "question": "What happens when a driver collects five reprimands in a season?",
+  "gold_answer": "If at least four were for driving infringements, the fifth reprimand brings a ten-grid-place penalty for the Race at that Competition.",
+  "source": "fia_2026_sporting_regulations.pdf",
+  "page": 14,
+  "verify_substring": "five (5) reprimands",
+  "answerable": true,
+  "category": "penalties"
+ },
+ {
+  "id": "q008",
+  "question": "How many drivers may a Competitor use in Races during a Championship?",
+  "gold_answer": "A maximum of four drivers; any new driver may score points in the Championship.",
+  "source": "fia_2026_sporting_regulations.pdf",
+  "page": 11,
+  "verify_substring": "maximum of four (4) drivers",
+  "answerable": true,
+  "category": "entries"
+ },
+ {
+  "id": "q009",
+  "question": "At a Competition without a sprint session, until when may a team change a driver?",
+  "gold_answer": "Any time before the start of the qualifying session, with the consent of the stewards if proposed after initial scrutineering.",
+  "source": "fia_2026_sporting_regulations.pdf",
+  "page": 11,
+  "verify_substring": "before the start of the qualifying session",
+  "answerable": true,
+  "category": "entries"
+ },
+ {
+  "id": "q010",
+  "question": "How is the classification of a free practice session determined?",
+  "gold_answer": "By each driver's fastest lap time in the session — fastest first; for identical times, priority effectively goes to the earlier setter.",
+  "source": "fia_2026_sporting_regulations.pdf",
+  "page": 17,
+  "verify_substring": "fastest lap time set by each driver during the session",
+  "answerable": true,
+  "category": "sessions"
+ },
+ {
+  "id": "q011",
+  "question": "How long is SQ1 and how many cars are eliminated at the end of it?",
+  "gold_answer": "SQ1 lasts twelve minutes and the slowest six cars are eliminated; the remaining sixteen cars' lap times are then deleted.",
+  "source": "fia_2026_sporting_regulations.pdf",
+  "page": 18,
+  "verify_substring": "first twelve (12) minutes of the session",
+  "answerable": true,
+  "category": "qualifying"
+ },
+ {
+  "id": "q012",
+  "question": "Under the 107% rule, when is a driver eliminated in SQ1 deemed unclassified?",
+  "gold_answer": "If their best SQ1 lap exceeded 107% of the fastest SQ1 lap time, unless the track was declared wet by the Race Director.",
+  "source": "fia_2026_sporting_regulations.pdf",
+  "page": 18,
+  "verify_substring": "exceeded 107% of the fastest lap time set during SQ1",
+  "answerable": true,
+  "category": "qualifying"
+ },
+ {
+  "id": "q013",
+  "question": "When does Sprint Qualifying take place relative to FP1?",
+  "gold_answer": "On the first day of track running, starting no less than 2.5 hours and no more than 3.5 hours after the end of FP1.",
+  "source": "fia_2026_sporting_regulations.pdf",
+  "page": 17,
+  "verify_substring": "no less than two and a half (2.5) hours",
+  "answerable": true,
+  "category": "qualifying"
+ },
+ {
+  "id": "q014",
+  "question": "How long is Q1 in Race Qualifying?",
+  "gold_answer": "The first eighteen minutes of the session.",
+  "source": "fia_2026_sporting_regulations.pdf",
+  "page": 21,
+  "verify_substring": "first eighteen (18) minu",
+  "answerable": true,
+  "category": "qualifying"
+ },
+ {
+  "id": "q015",
+  "question": "How long is Q3 and how many cars take part?",
+  "gold_answer": "Q3 lasts thirteen minutes with the ten remaining cars permitted on track, after a seven-minute break.",
+  "source": "fia_2026_sporting_regulations.pdf",
+  "page": 21,
+  "verify_substring": "thirteen (13) minutes",
+  "answerable": true,
+  "category": "qualifying"
+ },
+ {
+  "id": "q016",
+  "question": "If two drivers set identical lap times in Sprint Qualifying, who gets priority?",
+  "gold_answer": "The driver who set the time first.",
+  "source": "fia_2026_sporting_regulations.pdf",
+  "page": 18,
+  "verify_substring": "priority will be given to the one who set it first",
+  "answerable": true,
+  "category": "qualifying"
+ },
+ {
+  "id": "q017",
+  "question": "What is the maximum time-based duration of the Sprint session?",
+  "gold_answer": "One hour of racing; if suspended, the suspension time is added up to a maximum total Sprint duration of one and a half hours.",
+  "source": "fia_2026_sporting_regulations.pdf",
+  "page": 19,
+  "verify_substring": "maximum total Sprint duration of one and a half (1.5) hours",
+  "answerable": true,
+  "category": "race procedure"
+ },
+ {
+  "id": "q018",
+  "question": "What is the maximum total duration of the Race if it is suspended?",
+  "gold_answer": "Suspension time is added to the two-hour period up to a maximum total Race duration of three hours.",
+  "source": "fia_2026_sporting_regulations.pdf",
+  "page": 23,
+  "verify_substring": "maximum total Race duration of three (3) hours",
+  "answerable": true,
+  "category": "race procedure"
+ },
+ {
+  "id": "q019",
+  "question": "After how many hours of running is the race leader shown the end-of-session signal even if the full distance is not covered?",
+  "gold_answer": "At the end of two hours (or more if the race was suspended), the leader is shown the end-of-session signal at the end of the following lap.",
+  "source": "fia_2026_sporting_regulations.pdf",
+  "page": 25,
+  "verify_substring": "end of two (2) hours",
+  "answerable": true,
+  "category": "race procedure"
+ },
+ {
+  "id": "q020",
+  "question": "How are grid positions allocated to drivers carrying 15 or fewer unserved grid penalties for the Race?",
+  "gold_answer": "They get a temporary grid position equal to their Qualifying classification plus the sum of their unserved penalties; ties are resolved by Qualifying classification.",
+  "source": "fia_2026_sporting_regulations.pdf",
+  "page": 24,
+  "verify_substring": "15 or less cumulative unserved grid penalties for the Race",
+  "answerable": true,
+  "category": "penalties"
+ },
+ {
+  "id": "q021",
+  "question": "By when must a Rain Hazard be declared for the Race?",
+  "gold_answer": "No later than two hours before the start of Qualifying, remaining in force until the end-of-session signal for the Race.",
+  "source": "fia_2026_sporting_regulations.pdf",
+  "page": 8,
+  "verify_substring": "no later than two (2) hours before the start of Qualifying",
+  "answerable": true,
+  "category": "weather"
+ },
+ {
+  "id": "q022",
+  "question": "When is a Heat Hazard declared?",
+  "gold_answer": "When the Official Weather Service predicts a Heat Index greater than 31.0°C during the Sprint or Race, or at the Race Director's sole discretion.",
+  "source": "fia_2026_sporting_regulations.pdf",
+  "page": 7,
+  "verify_substring": "Heat Index will be greater than 31.0",
+  "answerable": true,
+  "category": "weather"
+ },
+ {
+  "id": "q023",
+  "question": "If a driver does not use the Driver Cooling System, how is the mass compensated?",
+  "gold_answer": "By fitting 0.5 kg of ballast in the cockpit, included in the masses described in Article C4.6b.",
+  "source": "fia_2026_sporting_regulations.pdf",
+  "page": 8,
+  "verify_substring": "0.5kg of ballast in the cockpit",
+  "answerable": true,
+  "category": "weather"
+ },
+ {
+  "id": "q024",
+  "question": "When do official meetings take place at an Alternative Format Competition?",
+  "gold_answer": "Three hours before the start of FP1, one hour after the end of FP1, and one and a half hours after the end of Sprint Qualifying, chaired by the Race Director.",
+  "source": "fia_2026_sporting_regulations.pdf",
+  "page": 6,
+  "verify_substring": "three (3) hours before the start of FP1",
+  "answerable": true,
+  "category": "officials"
+ },
+ {
+  "id": "q025",
+  "question": "When must a car's rear lights be illuminated?",
+  "gold_answer": "At all times when the car is using intermediate or wet-weather tyres.",
+  "source": "fia_2026_sporting_regulations.pdf",
+  "page": 6,
+  "verify_substring": "illuminated at all times when using intermediate or wet-weather tyres",
+  "answerable": true,
+  "category": "safety"
+ },
+ {
+  "id": "q026",
+  "question": "What does one set of tyres consist of?",
+  "gold_answer": "Two front and two rear tyres, all of the same specification.",
+  "source": "fia_2026_sporting_regulations.pdf",
+  "page": 55,
+  "verify_substring": "two (2) front and two (2) rear tyres",
+  "answerable": true,
+  "category": "tyres"
+ },
+ {
+  "id": "q027",
+  "question": "Who allocates sets of tyres to each driver?",
+  "gold_answer": "The Technical Delegate, from the stock the Tyre Supplier makes available for the Competition.",
+  "source": "fia_2026_sporting_regulations.pdf",
+  "page": 55,
+  "verify_substring": "Technical Delegate will allocate sets of tyres",
+  "answerable": true,
+  "category": "tyres"
+ },
+ {
+  "id": "q028",
+  "question": "What is the rule about the mandatory Q3 tyre set at a Standard Format Competition?",
+  "gold_answer": "One set of the mandatory Q3 specification may not be used nor returned before Q3, and cars that reached Q3 must electronically return one set of that specification afterwards.",
+  "source": "fia_2026_sporting_regulations.pdf",
+  "page": 57,
+  "verify_substring": "may not be used nor returned before Q3",
+  "answerable": true,
+  "category": "tyres"
+ },
+ {
+  "id": "q029",
+  "question": "At an Alternative Format Competition, when must the first set of dry-weather tyres be returned?",
+  "gold_answer": "One set must be electronically returned no later than two hours after the end of FP1.",
+  "source": "fia_2026_sporting_regulations.pdf",
+  "page": 58,
+  "verify_substring": "no later than two (2) hours after the end of FP1",
+  "answerable": true,
+  "category": "tyres"
+ },
+ {
+  "id": "q030",
+  "question": "When must cars starting from the pit lane enter the pit lane?",
+  "gold_answer": "At the end of the formation lap.",
+  "source": "fia_2026_sporting_regulations.pdf",
+  "page": 37,
+  "verify_substring": "must enter the Pit Lane at the end of the formation lap",
+  "answerable": true,
+  "category": "race procedure"
+ },
+ {
+  "id": "q031",
+  "question": "What speed restriction applies to drivers when leaving the grid?",
+  "gold_answer": "They must respect the pit lane speed limit until they pass pole position.",
+  "source": "fia_2026_sporting_regulations.pdf",
+  "page": 37,
+  "verify_substring": "respect the Pit Lane speed limit until they pass pole position",
+  "answerable": true,
+  "category": "race procedure"
+ },
+ {
+  "id": "q032",
+  "question": "Are practice starts allowed during the formation lap?",
+  "gold_answer": "No — practice starts are forbidden during the formation lap and the formation must be kept as tight as possible.",
+  "source": "fia_2026_sporting_regulations.pdf",
+  "page": 37,
+  "verify_substring": "practice starts are forbidden",
+  "answerable": true,
+  "category": "race procedure"
+ },
+ {
+  "id": "q033",
+  "question": "When is overtaking permitted during the formation lap?",
+  "gold_answer": "Only if a car is delayed and cars behind cannot avoid passing it without unduly delaying the field; drivers may then only overtake to re-establish the original starting order.",
+  "source": "fia_2026_sporting_regulations.pdf",
+  "page": 37,
+  "verify_substring": "Overtaking during the formation lap is only permitted",
+  "answerable": true,
+  "category": "race procedure"
+ },
+ {
+  "id": "q034",
+  "question": "Which cars are weighed at the end of Qualifying or Sprint Qualifying?",
+  "gold_answer": "All cars that took part in Q3 (or SQ3).",
+  "source": "fia_2026_sporting_regulations.pdf",
+  "page": 27,
+  "verify_substring": "all F1 Cars which took part in Q3 (or SQ3) will be weighed",
+  "answerable": true,
+  "category": "scrutineering"
+ },
+ {
+  "id": "q035",
+  "question": "When must each driver be weighed during a Competition?",
+  "gold_answer": "By the Technical Delegate at the end of the last period of Qualifying or Sprint Qualifying in which they participated.",
+  "source": "fia_2026_sporting_regulations.pdf",
+  "page": 27,
+  "verify_substring": "weighed by the Technical Delegate at the end of the last period",
+  "answerable": true,
+  "category": "scrutineering"
+ },
+ {
+  "id": "q036",
+  "question": "What must a Competitor do if a car's survival cell is changed after initial scrutineering?",
+  "gold_answer": "Complete a new declaration for approval by the Technical Delegate; late changes restrict when the car may next be used.",
+  "source": "fia_2026_sporting_regulations.pdf",
+  "page": 26,
+  "verify_substring": "change of survival cell after initial scrutineering",
+  "answerable": true,
+  "category": "scrutineering"
+ },
+ {
+  "id": "q037",
+  "question": "What must happen to the cars within three hours of the end of FP2 at a Standard Format Competition?",
+  "gold_answer": "All cars used (or intended for use) in the session must be covered and ready for FIA seals to be applied.",
+  "source": "fia_2026_sporting_regulations.pdf",
+  "page": 28,
+  "verify_substring": "within three (3) hours of the end of FP2",
+  "answerable": true,
+  "category": "parc ferme"
+ },
+ {
+  "id": "q038",
+  "question": "Where must drivers be for the playing of the national anthem?",
+  "gold_answer": "Present at the front of the grid before the scheduled start of the formation lap.",
+  "source": "fia_2026_sporting_regulations.pdf",
+  "page": 74,
+  "verify_substring": "front of the grid for the playing of the national anthem",
+  "answerable": true,
+  "category": "ceremonies"
+ },
+ {
+  "id": "q039",
+  "question": "Whose national anthems are played on the podium?",
+  "gold_answer": "The national anthem of the winning driver and of the winning constructor.",
+  "source": "fia_2026_sporting_regulations.pdf",
+  "page": 89,
+  "verify_substring": "national anthem of the winning driver and winning constructor",
+  "answerable": true,
+  "category": "ceremonies"
+ },
+ {
+  "id": "q040",
+  "question": "What colour must the podium floor covering be?",
+  "gold_answer": "The podium and steps should be covered in green or dark blue carpet.",
+  "source": "fia_2026_sporting_regulations.pdf",
+  "page": 89,
+  "verify_substring": "green or dark blue carpet",
+  "answerable": true,
+  "category": "ceremonies"
+ },
+ {
+  "id": "q041",
+  "question": "How many stewards are nominated by the FIA for a Competition?",
+  "gold_answer": "A minimum of three and a maximum of four stewards (all FIA Super Licence holders), one of whom is appointed chair.",
+  "source": "fia_2026_sporting_regulations.pdf",
+  "page": 5,
+  "verify_substring": "minimum of three and a maximum of four stewards",
+  "answerable": true,
+  "category": "officials"
+ },
+ {
+  "id": "q042",
+  "question": "What brake work is permitted under parc fermé conditions?",
+  "gold_answer": "Brake friction material may be removed, measured, de-glazed and refitted, and the brake system may be bled.",
+  "source": "fia_2026_sporting_regulations.pdf",
+  "page": 85,
+  "verify_substring": "de-glazed and refitted",
+  "answerable": true,
+  "category": "parc ferme"
+ },
+ {
+  "id": "q043",
+  "question": "Are Competitors allowed to alter the grip of the track surface?",
+  "gold_answer": "No — other than by driving on the track, Competitors are not permitted to attempt to alter the grip of any part of the track surface.",
+  "source": "fia_2026_sporting_regulations.pdf",
+  "page": 4,
+  "verify_substring": "not permitted to attempt to alter the grip",
+  "answerable": true,
+  "category": "track"
+ },
+ {
+  "id": "q044",
+  "question": "Who can require a driver to have a medical examination during a Competition?",
+  "gold_answer": "The Race Director, the Chief Medical Officer (CMO) or the Medical Delegate, at any time.",
+  "source": "fia_2026_sporting_regulations.pdf",
+  "page": 4,
+  "verify_substring": "require a driver to have a medical examination",
+  "answerable": true,
+  "category": "officials"
+ },
+ {
+  "id": "q045",
+  "question": "In how many Competitions per Championship may the reduced ERS recharge limit of Article C5.2.10ii apply?",
+  "gold_answer": "A maximum of twelve Competitions per Championship.",
+  "source": "fia_2026_sporting_regulations.pdf",
+  "page": 63,
+  "verify_substring": "limited to a maximum of twelve (12)",
+  "answerable": true,
+  "category": "energy"
+ },
+ {
+  "id": "q046",
+  "question": "Is a driver allowed to receive assistance driving the car?",
+  "gold_answer": "No — the driver must drive the car alone and unaided.",
+  "source": "fia_2026_sporting_regulations.pdf",
+  "page": 12,
+  "verify_substring": "drive the F1 Car alone and unaided",
+  "answerable": true,
+  "category": "driving"
+ },
+ {
+  "id": "q047",
+  "question": "Where must pit stops be carried out?",
+  "gold_answer": "In the team's Designated Pit Stop Position within their Designated Garage Area.",
+  "source": "fia_2026_sporting_regulations.pdf",
+  "page": 8,
+  "verify_substring": "Designated Pit Stop Position",
+  "answerable": true,
+  "category": "pit lane"
+ },
+ {
+  "id": "q048",
+  "question": "May teams use powered devices to lift a car in the pit lane?",
+  "gold_answer": "No — using any powered device to lift any part of a car in the pit lane is prohibited.",
+  "source": "fia_2026_sporting_regulations.pdf",
+  "page": 9,
+  "verify_substring": "powered device to lift any part of an F1 Car",
+  "answerable": true,
+  "category": "pit lane"
+ },
+ {
+  "id": "q049",
+  "question": "How do the regulations define a Promotional Event?",
+  "gold_answer": "An event in which a Competitor participates purely for marketing or promotional purposes using a Current Car.",
+  "source": "fia_2026_sporting_regulations.pdf",
+  "page": 84,
+  "verify_substring": "purely for marketing or promotional purposes using a Current Car",
+  "answerable": true,
+  "category": "definitions"
+ },
+ {
+  "id": "q050",
+  "question": "What happens to a classified car that cannot reach parc fermé under its own power?",
+  "gold_answer": "It is placed under the exclusive control of the marshals, who take it to parc fermé.",
+  "source": "fia_2026_sporting_regulations.pdf",
+  "page": 53,
+  "verify_substring": "placed under the exclusive control of the marshals",
+  "answerable": true,
+  "category": "race procedure"
+ },
+ {
+  "id": "q051",
+  "question": "May a driver use tyres that were not allocated to them?",
+  "gold_answer": "No — each driver must only use tyres allocated and made available to them.",
+  "source": "fia_2026_sporting_regulations.pdf",
+  "page": 56,
+  "verify_substring": "each driver must only use tyres allocated",
+  "answerable": true,
+  "category": "tyres"
+ },
+ {
+  "id": "q052",
+  "question": "If Sprint Qualifying cannot take place, how is the Sprint grid defined?",
+  "gold_answer": "Based upon the Drivers' Championship classification, with the stewards' acceptance that the session cannot take place.",
+  "source": "fia_2026_sporting_regulations.pdf",
+  "page": 20,
+  "verify_substring": "based upon the Drivers' Championship classification",
+  "answerable": true,
+  "category": "qualifying"
+ },
+ {
+  "id": "q053",
+  "question": "What penalty must a driver serve if they cannot serve a 5- or 10-second penalty with a pit stop before the end of the session?",
+  "gold_answer": "Five seconds (or ten seconds) are added to the driver's elapsed time instead.",
+  "source": "fia_2026_sporting_regulations.pdf",
+  "page": 15,
+  "verify_substring": "five (5) seconds will be added to the elapsed time",
+  "answerable": true,
+  "category": "penalties"
+ },
+ {
+  "id": "q054",
+  "question": "What happens if a driver serves a penalty by entering the pit lane after following the Safety Car or a red flag?",
+  "gold_answer": "The driver concerned must carry out the penalty the next time they enter the pit lane.",
+  "source": "fia_2026_sporting_regulations.pdf",
+  "page": 14,
+  "verify_substring": "carry out the penalty the next time they enter the Pit Lane",
+  "answerable": true,
+  "category": "penalties"
+ },
+ {
+  "id": "q055",
+  "question": "What is the minimum mass of the car during Sprint Qualifying and Qualifying?",
+  "gold_answer": "726 kg plus the Nominal Tyre Mass.",
+  "source": "fia_2026_technical_regulations.pdf",
+  "page": 60,
+  "verify_substring": "726kg plus the Nominal Tyre Mass",
+  "answerable": true,
+  "category": "mass"
+ },
+ {
+  "id": "q056",
+  "question": "What is the minimum mass of the car in sessions other than Sprint Qualifying and Qualifying?",
+  "gold_answer": "724 kg plus the Nominal Tyre Mass.",
+  "source": "fia_2026_technical_regulations.pdf",
+  "page": 60,
+  "verify_substring": "724kg plus the Nominal Tyre Mass",
+  "answerable": true,
+  "category": "mass"
+ },
+ {
+  "id": "q057",
+  "question": "What is the maximum permitted wheelbase?",
+  "gold_answer": "The distance between the planes XF = 0 and XR = 0 must be less than or equal to 3400 mm at Legality Setup.",
+  "source": "fia_2026_technical_regulations.pdf",
+  "page": 12,
+  "verify_substring": "less than or equal to 3400mm",
+  "answerable": true,
+  "category": "dimensions"
+ },
+ {
+  "id": "q058",
+  "question": "What is the minimum distance between the planes XA = 0 and XC = 0 (cockpit position)?",
+  "gold_answer": "It must be greater than or equal to 1830 mm.",
+  "source": "fia_2026_technical_regulations.pdf",
+  "page": 12,
+  "verify_substring": "1830mm",
+  "answerable": true,
+  "category": "dimensions"
+ },
+ {
+  "id": "q059",
+  "question": "What is the maximum absolute electrical DC power of the ERS-K?",
+  "gold_answer": "350 kW.",
+  "source": "fia_2026_technical_regulations.pdf",
+  "page": 65,
+  "verify_substring": "may not exceed 350kW",
+  "answerable": true,
+  "category": "power unit"
+ },
+ {
+  "id": "q060",
+  "question": "How is the ERS-K propulsion power limited below 340 kph when Overtake is not active?",
+  "gold_answer": "P(kW) = 1800 − 5 × car speed (kph).",
+  "source": "fia_2026_technical_regulations.pdf",
+  "page": 65,
+  "verify_substring": "1800 - 5 * car speed",
+  "answerable": true,
+  "category": "power unit"
+ },
+ {
+  "id": "q061",
+  "question": "What is the per-lap ERS recharge limit measured at the CU-K HV DC Bus?",
+  "gold_answer": "Recharge must not exceed 8.5 MJ in each lap, subject to additional conditions.",
+  "source": "fia_2026_technical_regulations.pdf",
+  "page": 66,
+  "verify_substring": "8.5MJ in each lap",
+  "answerable": true,
+  "category": "power unit"
+ },
+ {
+  "id": "q062",
+  "question": "How are measured fuel mass flow rates converted for compliance checking?",
+  "gold_answer": "The SECU converts them into fuel energy flow rates using the fuel's energy density and LHV as measured by the FIA.",
+  "source": "fia_2026_technical_regulations.pdf",
+  "page": 65,
+  "verify_substring": "converted in the SECU in fuel energy flow rates",
+  "answerable": true,
+  "category": "fuel"
+ },
+ {
+  "id": "q063",
+  "question": "What is the minimum convex radius of curvature for Engine Cover Aerodynamic Surfaces outboard of Y = 5?",
+  "gold_answer": "No convex radius of curvature less than 75 mm (and no concave radius less than 50 mm), with listed exceptions.",
+  "source": "fia_2026_technical_regulations.pdf",
+  "page": 30,
+  "verify_substring": "less than 75mm",
+  "answerable": true,
+  "category": "aerodynamics"
+ },
+ {
+  "id": "q064",
+  "question": "What is the minimum convex radius for the fairing attached to the Secondary Roll Structure?",
+  "gold_answer": "It must contain no convex radius less than 2 mm and must lie in RV-HALO.",
+  "source": "fia_2026_technical_regulations.pdf",
+  "page": 43,
+  "verify_substring": "no convex radius less than 2mm",
+  "answerable": true,
+  "category": "bodywork"
+ },
+ {
+  "id": "q065",
+  "question": "If teams share a wind tunnel, who may use the test results?",
+  "gold_answer": "Only the originator of the work — the shared facility's IP may be shared, but experimental results may only be used by the team that carried out the work.",
+  "source": "fia_2026_technical_regulations.pdf",
+  "page": 174,
+  "verify_substring": "used by the originator of the work",
+  "answerable": true,
+  "category": "testing"
+ },
+ {
+  "id": "q066",
+  "question": "How is the plane Z = 0 defined?",
+  "gold_answer": "As a horizontal plane sitting at the bottom of the sprung part of the car, except for the Plank Assembly.",
+  "source": "fia_2026_technical_regulations.pdf",
+  "page": 11,
+  "verify_substring": "horizontal plane sitting at the bottom of the sprung part",
+  "answerable": true,
+  "category": "dimensions"
+ },
+ {
+  "id": "q067",
+  "question": "If a part is replaced during the Race or Sprint, what is the mass requirement for the new part?",
+  "gold_answer": "The mass of the new part must not be more than that of the original part.",
+  "source": "fia_2026_technical_regulations.pdf",
+  "page": 61,
+  "verify_substring": "must not be more than that of the original part",
+  "answerable": true,
+  "category": "mass"
+ },
+ {
+  "id": "q068",
+  "question": "Who establishes the Reference Mass of the driver, and when?",
+  "gold_answer": "The FIA technical delegate, at the first Competition of the Championship (per FIA-F1-DOC-035); it may be amended during the season.",
+  "source": "fia_2026_technical_regulations.pdf",
+  "page": 61,
+  "verify_substring": "established by the FIA technical delegate",
+  "answerable": true,
+  "category": "mass"
+ },
+ {
+  "id": "q069",
+  "question": "What grid penalty does a driver receive the first time an additional power unit element is used?",
+  "gold_answer": "A ten-grid-place penalty, imposed at the first Competition where the additional element is used; penalties are cumulative.",
+  "source": "fia_2026_power_unit_sporting_regulations.pdf",
+  "page": 5,
+  "verify_substring": "Ten grid place penalty",
+  "answerable": true,
+  "category": "power unit"
+ },
+ {
+  "id": "q070",
+  "question": "What happens to used ICE, TC and MGU-K elements after the post-race parc fermé?",
+  "gold_answer": "Within two hours of the end of post-race parc fermé, additional seals are applied so they cannot be run or dismantled between Competitions.",
+  "source": "fia_2026_power_unit_sporting_regulations.pdf",
+  "page": 5,
+  "verify_substring": "additional seals will be applied",
+  "answerable": true,
+  "category": "power unit"
+ },
+ {
+  "id": "q071",
+  "question": "When are the additional power unit seals removed before the next Competition?",
+  "gold_answer": "Upon request to the FIA, 24 hours before the start of the next Competition at which the elements are required.",
+  "source": "fia_2026_power_unit_sporting_regulations.pdf",
+  "page": 5,
+  "verify_substring": "removed 24 hours before the start of the next Competition",
+  "answerable": true,
+  "category": "power unit"
+ },
+ {
+  "id": "q072",
+  "question": "Under what conditions may a driver use an additional unit of each power unit element?",
+  "gold_answer": "In 2026, or if the power unit comes from a manufacturer in its first year of supplying power units.",
+  "source": "fia_2026_power_unit_sporting_regulations.pdf",
+  "page": 4,
+  "verify_substring": "first year of supplying Power Units",
+  "answerable": true,
+  "category": "power unit"
+ },
+ {
+  "id": "q073",
+  "question": "How long is the mandatory summer shutdown if two consecutive Events are separated by only 17 days?",
+  "gold_answer": "Thirteen consecutive calendar days.",
+  "source": "fia_2026_power_unit_sporting_regulations.pdf",
+  "page": 6,
+  "verify_substring": "thirteen (13) consecutive calendar days",
+  "answerable": true,
+  "category": "shutdown"
+ },
+ {
+  "id": "q074",
+  "question": "When does the winter shutdown period for PU manufacturers start and how long is it?",
+  "gold_answer": "Nine consecutive calendar days starting on 24 December.",
+  "source": "fia_2026_power_unit_sporting_regulations.pdf",
+  "page": 6,
+  "verify_substring": "nine (9) consecutive calendar days starting on the 24 December",
+  "answerable": true,
+  "category": "shutdown"
+ },
+ {
+  "id": "q075",
+  "question": "How is power unit usage assessed if a driver is replaced during the Championship?",
+  "gold_answer": "The replacement is deemed to be the original driver for the purposes of assessing power unit usage.",
+  "source": "fia_2026_power_unit_sporting_regulations.pdf",
+  "page": 5,
+  "verify_substring": "deemed to be the original driver",
+  "answerable": true,
+  "category": "power unit"
+ },
+ {
+  "id": "q076",
+  "question": "What is a Single-Cylinder Dynamometer?",
+  "gold_answer": "A test bench with a single mechanical input motor/absorber connected directly (or via a test bench gearbox) to the single-cylinder ICE output shaft.",
+  "source": "fia_2026_power_unit_sporting_regulations.pdf",
+  "page": 8,
+  "verify_substring": "single mechanical input motor/absorber",
+  "answerable": true,
+  "category": "testing"
+ },
+ {
+  "id": "q077",
+  "question": "Can a breach of the PU cost cap lead to a points deduction?",
+  "gold_answer": "Yes — sanctions include deduction of Drivers' and/or Constructors' Championship points awarded to the Nominated Competitor of the relevant PU manufacturer.",
+  "source": "fia_2026_power_unit_sporting_regulations.pdf",
+  "page": 3,
+  "verify_substring": "deduction of Drivers' Championship and/or Constructors' Championship points",
+  "answerable": true,
+  "category": "financial"
+ },
+ {
+  "id": "q078",
+  "question": "How many exhaust sets is each driver permitted to use?",
+  "gold_answer": "Three exhaust sets (EXH), as listed in the sealed-perimeter definitions.",
+  "source": "fia_2026_power_unit_sporting_regulations.pdf",
+  "page": 4,
+  "verify_substring": "3 exhaust sets",
+  "answerable": true,
+  "category": "power unit"
+ },
+ {
+  "id": "u001",
+  "question": "How much does a ticket to the Monaco Grand Prix cost?",
+  "gold_answer": null,
+  "source": null,
+  "page": null,
+  "verify_substring": null,
+  "answerable": false,
+  "category": "unanswerable"
+ },
+ {
+  "id": "u002",
+  "question": "Who won the 2025 Formula 1 World Drivers' Championship?",
+  "gold_answer": null,
+  "source": null,
+  "page": null,
+  "verify_substring": null,
+  "answerable": false,
+  "category": "unanswerable"
+ },
+ {
+  "id": "u003",
+  "question": "What is Lewis Hamilton's annual salary?",
+  "gold_answer": null,
+  "source": null,
+  "page": null,
+  "verify_substring": null,
+  "answerable": false,
+  "category": "unanswerable"
+ },
+ {
+  "id": "u004",
+  "question": "Which team has the fastest car in the 2026 season?",
+  "gold_answer": null,
+  "source": null,
+  "page": null,
+  "verify_substring": null,
+  "answerable": false,
+  "category": "unanswerable"
+ },
+ {
+  "id": "u005",
+  "question": "How many people watch Formula 1 races on television worldwide?",
+  "gold_answer": null,
+  "source": null,
+  "page": null,
+  "verify_substring": null,
+  "answerable": false,
+  "category": "unanswerable"
+ },
+ {
+  "id": "u006",
+  "question": "Which hotel do the teams usually stay at during the Singapore Grand Prix?",
+  "gold_answer": null,
+  "source": null,
+  "page": null,
+  "verify_substring": null,
+  "answerable": false,
+  "category": "unanswerable"
+ },
+ {
+  "id": "u007",
+  "question": "Which power unit manufacturer supplies Red Bull Racing in 2026?",
+  "gold_answer": null,
+  "source": null,
+  "page": null,
+  "verify_substring": null,
+  "answerable": false,
+  "category": "unanswerable"
+ },
+ {
+  "id": "u008",
+  "question": "How long is the Silverstone circuit in kilometres?",
+  "gold_answer": null,
+  "source": null,
+  "page": null,
+  "verify_substring": null,
+  "answerable": false,
+  "category": "unanswerable"
+ },
+ {
+  "id": "u009",
+  "question": "Which tyre compounds will Pirelli bring to the 2026 Italian Grand Prix?",
+  "gold_answer": null,
+  "source": null,
+  "page": null,
+  "verify_substring": null,
+  "answerable": false,
+  "category": "unanswerable"
+ },
+ {
+  "id": "u010",
+  "question": "Who is the current president of the FIA?",
+  "gold_answer": null,
+  "source": null,
+  "page": null,
+  "verify_substring": null,
+  "answerable": false,
+  "category": "unanswerable"
+ },
+ {
+  "id": "u011",
+  "question": "What is the all-time Formula 1 lap speed record?",
+  "gold_answer": null,
+  "source": null,
+  "page": null,
+  "verify_substring": null,
+  "answerable": false,
+  "category": "unanswerable"
+ },
+ {
+  "id": "u012",
+  "question": "How many World Championships has Max Verstappen won?",
+  "gold_answer": null,
+  "source": null,
+  "page": null,
+  "verify_substring": null,
+  "answerable": false,
+  "category": "unanswerable"
+ }
+]

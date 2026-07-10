@@ -1,0 +1,10 @@
+{
+ "subset": 20,
+ "faithfulness": 1.0,
+ "answer_relevance": 1.0,
+ "refusal_accuracy": "5/5",
+ "citation_validity": "27/27",
+ "models_used": {
+  "gemini-3.1-flash-lite": 20
+ }
+}
