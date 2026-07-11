@@ -313,7 +313,7 @@ a retrieval stage that finds the right page 97% of the time make the
 generator's job easy. The trap questions (refusals) and citation validity
 are the numbers that would expose a broken system first.
 
-## Entry 16 — The corpus doubles (3 → 8 documents, 364 → 690 pages)
+## Entry 15 — The corpus doubles (3 → 8 documents, 364 → 690 pages)
 
 Three documents felt thin, so we went back to the well. `api.fia.com` (the
 Cloudflare-free host from Entry 2) yielded five more official 2026 documents:
@@ -350,15 +350,100 @@ corpus size**. The README now shows the 8-doc numbers with the 3-doc numbers
 as a footnote — reporting the easier number as the headline would be exactly
 the kind of vibes-driven evaluation this project exists to avoid.
 
-## Entry 15 — What's still open
+## Entry 16 — Productionization pass: git, tests, streaming, and a real UI
 
-- **Full-set generation eval**: live runs use a seeded 20-question subset to
-  respect free-tier daily quotas (flagship Gemini models cap at ~20
-  requests/day); `RUN_GENERATION_SUBSET = None` in notebook 07 runs all 90.
-- **2026 Financial Regulations** now download fine from `api.fia.com`
-  (verified during the `/ingest` demo) but aren't yet in the curated corpus —
-  adding them means a pass through notebook 01 and an eval re-run.
+A batch of "make it a real project, not a notebook dump":
+
+- **Version control.** `git init`; the first `git add -A` tried to stage the
+  36,856-file `.venv/` — caught it, added `.venv/` to `.gitignore`, and
+  committed 38 real files. `.env` was already ignored (verified nothing
+  secret was staged before committing).
+- **A shared core + tests.** The chunker, RRF, tokeniser and citation checker
+  moved into `app/rag_core.py` — one module, imported by both the Flask server
+  and an 11-case `pytest` suite, so `/ingest` now runs the *real* cleaning +
+  recursive chunking instead of the fixed-window compromise from Entry 10. A
+  GitHub Actions workflow runs the tests plus an eval-set integrity check
+  (every gold quote still on its cited page) on every push — and needs no
+  models, because `rag_core` imports only `re`.
+- **Server v3.** Token streaming over SSE (`/query/stream` emits the sources
+  immediately, then streams answer tokens), multi-turn follow-up condensation
+  (rewrites "and during a sprint?" into a standalone question before
+  retrieval), an answer cache (context-free asks only — a cached answer must
+  never leak into a different follow-up), and per-stage timing telemetry.
+- **The UI goes full Formula 1.** The igloo aesthetic became a proper racing
+  HUD: a spinning carbon-fibre tyre and a speed-tunnel that accelerates while
+  the pipeline works, a **five-light start gantry** that illuminates one lamp
+  at a time then goes "lights out" when the answer lands, citation chips
+  styled as tyre compounds, and a telemetry-style latency readout.
+
+## Entry 17 — Eval hardening (the user pushed back on "100%")
+
+Shown the perfect subset numbers (faithfulness 1.0, refusals 5/5), the user
+asked: *"don't you think these values are a bit sketchy?"* They were right, and
+this entry is the fix:
+
+- **The eval set grew to cover the whole corpus.** The original 78 questions
+  only touched 3 of the 8 documents. Added 24 new questions mined from the
+  five newer docs (team & PU cost caps — US$215M, breach sanctions, engine
+  specs like the 16.0 compression ratio and 500 Nm MGU-K limit) plus 5
+  corpus-themed traps → **119 questions (102 answerable + 17 unanswerable)**,
+  all still machine-verified against their cited page.
+- **A paraphrase robustness test.** Every answerable question was
+  LLM-paraphrased into natural fan-speak; retrieval on that phrasing scores
+  **56.9% vs 95.1%** — a brutal, honest 38-point gap that quantifies how much
+  corpus-derived wording flatters the headline number. (The generator that
+  paraphrased them, gemma, kept echoing its own reasoning — switched to
+  gemini-3.1-flash-lite and kept only the final question line.)
+- **The judge moved to a different model family.** The v1 "judge one model
+  down the chain" collapsed under quota fallback — answerer and judge ended up
+  the *same* model, grading its own homework. Now Gemma judges, Gemini
+  answers; unparseable judge output is tracked, never silently scored 0.
+- **False refusals are now a metric.** A model that refuses an answerable
+  question scores *perfectly* on naive faithfulness — we'd seen exactly that
+  live in the UI. Refusals of answerable questions are excluded from the
+  quality means and reported as their own rate.
+- **Confidence intervals.** Every binomial metric now carries a
+  Clopper-Pearson 95% CI, so "5/5" reads as its true [48%, 100%], not "100%".
+- **A model-id 404 bug.** The fallback chain listed `gemini-3-flash`, which
+  404s (the real id is `gemini-3-flash-preview`) — and a 404 is a hard error
+  the 429/500/503 fallback didn't catch, so it crashed the whole eval. Fixed
+  the chain to confirmed-live ids and made the provider treat 404 as
+  skip-to-next-model.
+
+## Entry 18 — "Generation seems very slow" — a latency autopsy
+
+The user was right: end-to-end answers took ~9 s. The timing telemetry
+pinpointed it — retrieval 0.5 s, rerank 0.3 s, **generation 8.2 s**. Three
+compounding causes, three fixes:
+
+1. **The server slept out retryDelays mid-request.** On a 429 from the
+   quota-dead flagship, the interactive path waited up to 60 s before falling
+   back. For a waiting user the fallback chain IS the retry — now a 429
+   benches the model instantly (for the server-advertised delay) and the next
+   model answers. Worst case today: one ~0.5 s failed probe.
+2. **Thinking tokens.** `gemini-3.5-flash` spent **241 invisible reasoning
+   tokens (~6 s)** on a one-sentence cited answer. Measured head-to-head, its
+   answer with `thinkingBudget: 0` was equally correct — thinking is now
+   disabled for the 2.5/3.5 families in the chat path.
+3. **The flagship was slow even without thinking** (~6 s vs 0.8 s), while our
+   own eval had graded `gemini-3.1-flash-lite` at faithfulness 1.0 with
+   perfect citations. Paying 7× latency for unmeasurable quality gain is a
+   bad trade — the chain is now **lite-first**, flagship as fallback.
+
+Result: **9.0 s → 2.1 s** end-to-end (cache hits: 0.01 s), same cited answer.
+The general lesson: measure per-stage before optimizing — every instinct says
+"the vector search must be slow", and it was 5% of the problem.
+
+## Entry 19 — What's still open
+
+- **Live deployment.** Dockerfile + compose + a self-bootstrapping index
+  (builds from the shipped chunk file at startup) + `DEPLOY.md` are all ready.
+  The HF token provided was read-only (empty permission scopes) and belongs to
+  a different account, so the actual Space push is a manual step for the user
+  under their own write-scoped token.
+- **Human-graded generation spot-check.** The LLM-as-judge is a proxy; a
+  small hand-graded sample would calibrate it.
 - **Big-model profile** (bge-large + bge-reranker-v2-m3) untested end-to-end
   on capable hardware — two config lines and a re-run of notebooks 02/07/08.
-- **Deployment**: Dockerfile + compose are ready; an actual HF Spaces/Render
-  deploy needs an account and was out of scope for this build environment.
+- **Multi-hop / cross-page questions** remain out of scope (chunks never cross
+  page boundaries, by design, for citation exactness).

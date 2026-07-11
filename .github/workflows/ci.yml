@@ -1,0 +1,32 @@
+# CI: unit tests for the shared core + eval-set integrity check.
+# rag_core.py imports only `re`, so no torch/model downloads are needed here.
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest
+      - name: Unit tests (cleaning, chunking, RRF, citations)
+        run: pytest tests/ -v
+      - name: Eval-set integrity (every gold quote on its cited page)
+        run: |
+          python - <<'EOF'
+          import json, re
+          eval_set = json.load(open("eval/eval_set.json"))
+          pages = json.load(open("data/processed/pages.json"))
+          norm = lambda s: re.sub(r"\s+", " ", s).lower()
+          pt = {(p["source"], p["page"]): norm(p["text"]) for p in pages}
+          bad = [e["id"] for e in eval_set if e["answerable"]
+                 and norm(e["verify_substring"]) not in pt.get((e["source"], e["page"]), "")]
+          assert not bad, f"eval entries failed verification: {bad}"
+          print(f"OK: {sum(1 for e in eval_set if e['answerable'])} entries verified")
+          EOF

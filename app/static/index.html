@@ -3,90 +3,115 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>REGSCAN — F1 2026 Regulation Intelligence</title>
+<title>APEX — F1 2026 Regulation Intelligence</title>
 <style>
-  /* ── design tokens: pitch-black glacial palette ─────────────────────── */
   :root{
-    --bg:#040507; --ice:#bfe3ff; --ice-dim:#7da8c8; --fg:#e8f2fa;
-    --dim:#5f7484; --glass:rgba(10,16,22,.55); --line:rgba(191,227,255,.14);
+    --bg:#08080a; --carbon:#111114; --red:#e10600; --red-dim:#8a0f0b;
+    --fg:#f2f3f5; --dim:#8a8f98; --line:rgba(255,255,255,.10);
+    --glass:rgba(14,14,18,.72);
     --mono:"SF Mono","Cascadia Code",ui-monospace,Menlo,monospace;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html,body{height:100%;overflow:hidden}
   body{background:var(--bg);color:var(--fg);font-family:var(--mono);-webkit-font-smoothing:antialiased}
   #scene{position:fixed;inset:0;z-index:0}
-  /* film grain + vignette, igloo-style atmosphere */
   body::after{content:"";position:fixed;inset:0;z-index:2;pointer-events:none;
-    background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%)}
+    background:radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,.6) 100%)}
 
-  .label{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--dim)}
+  .label{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--dim)}
 
-  /* ── header ─────────────────────────────────────────────────────────── */
+  /* ── pit wall (header) ─────────────────────────────────────────────── */
   header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;
-    justify-content:space-between;align-items:center;padding:22px 28px}
-  .logo{font-size:13px;letter-spacing:.34em;color:var(--fg)}
-  .logo b{color:var(--ice)}
-  .status{display:flex;gap:26px;align-items:center}
-  .status .label b{color:var(--ice-dim);font-weight:400}
-  #uploadBtn{background:none;border:1px solid var(--line);color:var(--ice);
-    font:inherit;font-size:10px;letter-spacing:.28em;text-transform:uppercase;
-    padding:9px 16px;cursor:pointer;transition:.3s}
-  #uploadBtn:hover{background:rgba(191,227,255,.08);border-color:var(--ice-dim)}
+    justify-content:space-between;align-items:center;padding:18px 26px;
+    background:linear-gradient(rgba(8,8,10,.85),transparent)}
+  .logo{font-size:15px;font-weight:700;font-style:italic;letter-spacing:.22em}
+  .logo b{color:var(--red)}
+  .logo .flag{display:inline-block;width:14px;height:11px;margin-right:10px;vertical-align:-1px;
+    background:conic-gradient(#fff 90deg,#0000 90deg 180deg,#fff 180deg 270deg,#0000 270deg) 0 0/7px 5.5px}
+  .status{display:flex;gap:24px;align-items:center}
+  .status .label b{color:var(--fg);font-weight:400}
+  #uploadBtn{background:var(--red);border:none;color:#fff;font:inherit;font-size:10px;
+    font-weight:700;letter-spacing:.24em;text-transform:uppercase;padding:10px 18px;
+    cursor:pointer;transition:.25s;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+  #uploadBtn:hover{background:#ff1801}
 
-  /* ── hero ───────────────────────────────────────────────────────────── */
+  /* ── hero ──────────────────────────────────────────────────────────── */
   #hero{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;
-    align-items:center;justify-content:center;gap:18px;pointer-events:none;
-    transition:opacity .8s,transform .8s}
-  #hero.gone{opacity:0;transform:translateY(-30px)}
-  #hero h1{font-size:clamp(26px,4.6vw,54px);font-weight:400;letter-spacing:.18em;text-align:center}
-  #hero h1 span{color:var(--ice)}
-  #hero p{max-width:520px;text-align:center;font-size:11px;line-height:1.9;
-    letter-spacing:.12em;color:var(--dim)}
+    align-items:center;justify-content:center;gap:20px;pointer-events:none;
+    transition:opacity .7s,transform .7s}
+  #hero.gone{opacity:0;transform:translateY(-28px)}
+  #hero h1{font-size:clamp(28px,5vw,58px);font-weight:800;font-style:italic;
+    letter-spacing:.06em;text-transform:uppercase;text-align:center;line-height:1.05}
+  #hero h1 span{color:var(--red)}
+  #hero .sub{max-width:560px;text-align:center;font-size:11px;line-height:1.9;
+    letter-spacing:.1em;color:var(--dim)}
+  #examples{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;pointer-events:auto}
+  .ex{background:none;border:1px solid var(--line);color:var(--dim);font:inherit;
+    font-size:10px;letter-spacing:.08em;padding:8px 14px;cursor:pointer;transition:.25s}
+  .ex:hover{color:var(--fg);border-color:var(--red)}
 
-  /* ── conversation panel ─────────────────────────────────────────────── */
-  #feed{position:fixed;z-index:6;top:76px;bottom:120px;left:50%;transform:translateX(-50%);
-    width:min(780px,92vw);overflow-y:auto;display:flex;flex-direction:column;gap:18px;
+  /* ── race feed ─────────────────────────────────────────────────────── */
+  #feed{position:fixed;z-index:6;top:70px;bottom:118px;left:50%;transform:translateX(-50%);
+    width:min(800px,93vw);overflow-y:auto;display:flex;flex-direction:column;gap:16px;
     scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding:8px 2px}
-  .turn{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);
-    padding:20px 22px;animation:rise .5s ease both}
-  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1}}
-  .turn .q{color:var(--ice);font-size:13px;letter-spacing:.06em;margin-bottom:12px}
-  .turn .q::before{content:"▸ ";color:var(--dim)}
-  .turn .a{font-size:13px;line-height:1.85;color:var(--fg);white-space:pre-wrap;word-break:break-word}
-  .turn .a .cite{color:var(--ice);border-bottom:1px dotted var(--ice-dim);cursor:default}
-  .turn .meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-  .chip{font-size:10px;letter-spacing:.1em;color:var(--ice-dim);border:1px solid var(--line);
-    padding:5px 10px;cursor:pointer;transition:.25s;background:none;font-family:inherit}
-  .chip:hover{color:var(--ice);border-color:var(--ice-dim)}
-  .chip.model{color:var(--dim);cursor:default;border-style:dashed}
-  .excerpt{display:none;font-size:11px;line-height:1.75;color:var(--dim);
-    border-left:1px solid var(--line);padding:10px 0 10px 14px;margin-top:10px}
-  .excerpt.open{display:block}
-  .steps{font-size:10px;letter-spacing:.24em;color:var(--dim);text-transform:uppercase}
-  .steps b{color:var(--ice);font-weight:400}
+  .turn{background:var(--glass);border:1px solid var(--line);border-left:3px solid var(--red);
+    backdrop-filter:blur(14px);padding:18px 22px;animation:rise .45s ease both}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1}}
+  .turn .q{color:var(--fg);font-size:13px;font-weight:700;letter-spacing:.04em;margin-bottom:12px}
+  .turn .q::before{content:"▸ ";color:var(--red)}
+  .turn .a{font-size:13px;line-height:1.85;white-space:pre-wrap;word-break:break-word;min-height:1em}
+  .turn .a .cite{color:#ff6b63;border-bottom:1px dotted var(--red-dim);cursor:default;font-style:normal}
+  .turn .a .cursor{display:inline-block;width:7px;height:14px;background:var(--red);
+    vertical-align:-2px;animation:blink .8s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
 
-  /* ── input dock ─────────────────────────────────────────────────────── */
-  #dock{position:fixed;z-index:10;bottom:34px;left:50%;transform:translateX(-50%);
-    width:min(680px,92vw)}
+  /* start lights: 5 columns of 2 red lamps, like the gantry */
+  .gantry{display:flex;gap:10px;padding:8px 0 2px}
+  .col{display:flex;flex-direction:column;gap:6px}
+  .lamp{width:16px;height:16px;border-radius:50%;background:#26262c;border:1px solid #000;
+    transition:background .15s,box-shadow .15s}
+  .col.on .lamp{background:var(--red);box-shadow:0 0 12px 2px rgba(225,6,0,.65)}
+  .gantry-label{margin-top:8px}
+
+  /* classification chips + sector times */
+  .meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .chip{font-size:10px;letter-spacing:.08em;color:var(--fg);border:1px solid var(--line);
+    padding:5px 10px 5px 6px;cursor:pointer;transition:.25s;background:none;font-family:inherit;
+    display:inline-flex;align-items:center;gap:7px}
+  .chip .pos{background:var(--red);color:#fff;font-weight:700;padding:2px 5px;font-style:italic}
+  .chip:hover{border-color:var(--red)}
+  .chip.eng{color:var(--dim);cursor:default;border-style:dashed}
+  .sectors{margin-top:10px;display:flex;gap:14px;font-size:10px;letter-spacing:.14em;color:var(--dim)}
+  .sectors b{color:var(--fg);font-weight:400}
+  .sectors .s1 b{color:#ff4d45}.sectors .s2 b{color:#ffd12e}.sectors .s3 b{color:#7ce87c}
+  .excerpt{display:none;font-size:11px;line-height:1.75;color:var(--dim);
+    border-left:1px solid var(--red-dim);padding:10px 0 10px 14px;margin-top:10px}
+  .excerpt.open{display:block}
+
+  /* ── input dock ────────────────────────────────────────────────────── */
+  #dock{position:fixed;z-index:10;bottom:30px;left:50%;transform:translateX(-50%);
+    width:min(700px,93vw)}
   #dock form{display:flex;background:var(--glass);border:1px solid var(--line);
     backdrop-filter:blur(16px);transition:border-color .3s}
-  #dock form:focus-within{border-color:var(--ice-dim)}
+  #dock form:focus-within{border-color:var(--red)}
   #q{flex:1;background:none;border:none;outline:none;color:var(--fg);
-    font:inherit;font-size:13px;letter-spacing:.04em;padding:17px 20px}
+    font:inherit;font-size:13px;letter-spacing:.03em;padding:17px 20px}
   #q::placeholder{color:var(--dim)}
-  #send{background:none;border:none;color:var(--ice);font:inherit;font-size:11px;
-    letter-spacing:.3em;padding:0 22px;cursor:pointer;text-transform:uppercase}
-  #dock .hint{text-align:center;margin-top:10px}
+  #send{background:var(--red);border:none;color:#fff;font:inherit;font-size:11px;
+    font-weight:700;font-style:italic;letter-spacing:.26em;padding:0 26px;cursor:pointer;
+    text-transform:uppercase}
+  #send:hover{background:#ff1801}
+  #dock .hint{text-align:center;margin-top:9px}
 
-  /* ── drop overlay + toast ───────────────────────────────────────────── */
   #drop{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;
-    background:rgba(4,5,7,.88);backdrop-filter:blur(6px);
-    border:1px dashed var(--ice-dim);color:var(--ice);font-size:12px;letter-spacing:.3em}
+    background:rgba(8,8,10,.9);backdrop-filter:blur(6px);
+    border:2px dashed var(--red);color:var(--fg);font-size:13px;font-weight:700;
+    font-style:italic;letter-spacing:.3em}
   #drop.on{display:flex}
-  #toast{position:fixed;z-index:60;top:70px;left:50%;transform:translate(-50%,-10px);
-    background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);
-    color:var(--ice);font-size:11px;letter-spacing:.14em;padding:12px 20px;
-    opacity:0;pointer-events:none;transition:.4s}
+  #toast{position:fixed;z-index:60;top:66px;left:50%;transform:translate(-50%,-10px);
+    background:var(--glass);border:1px solid var(--line);border-left:3px solid var(--red);
+    backdrop-filter:blur(14px);color:var(--fg);font-size:11px;letter-spacing:.12em;
+    padding:12px 20px;opacity:0;pointer-events:none;transition:.4s}
   #toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
@@ -94,20 +119,26 @@
 <canvas id="scene"></canvas>
 
 <header>
-  <div class="logo"><b>REGSCAN</b>&nbsp;// F1·2026</div>
+  <div class="logo"><span class="flag"></span>APEX<b>//</b>F1·2026</div>
   <div class="status">
     <span class="label">corpus <b id="stChunks">—</b></span>
     <span class="label">engine <b id="stModel">—</b></span>
-    <button id="uploadBtn">+ add pdf</button>
+    <button id="uploadBtn">+ box box (add pdf)</button>
     <input id="file" type="file" accept="application/pdf" hidden>
   </div>
 </header>
 
 <div id="hero">
-  <h1>REGULATION <span>INTELLIGENCE</span></h1>
-  <p>hybrid retrieval · cross-encoder reranking · page-level citations —
-     over the FIA 2026 sporting, technical &amp; power-unit regulations.
-     drop any pdf to extend the corpus.</p>
+  <h1>Regulation<br><span>Intelligence</span></h1>
+  <p class="sub">every answer cited to document &amp; page — across the 2026 sporting,
+     technical, power-unit, operational &amp; financial regulations.
+     ask like a fan, get answers like a steward.</p>
+  <div id="examples">
+    <button class="ex">what is the pit lane speed limit?</button>
+    <button class="ex">how heavy must the car be in quali?</button>
+    <button class="ex">what is the cost cap for 2026?</button>
+    <button class="ex">penalty for causing a collision?</button>
+  </div>
 </div>
 
 <div id="feed"></div>
@@ -115,162 +146,225 @@
 <div id="dock">
   <form id="ask">
     <input id="q" autocomplete="off" spellcheck="false"
-           placeholder="ask the regulations — e.g. what is the pit lane speed limit?">
-    <button id="send" type="submit">run</button>
+           placeholder="ask the regulations — radio check…">
+    <button id="send" type="submit">Run</button>
   </form>
-  <div class="hint label">enter to query · drop pdf anywhere to ingest</div>
+  <div class="hint label">enter to query · follow-ups understood · drop a pdf anywhere</div>
 </div>
 
-<div id="drop">RELEASE TO INGEST PDF</div>
+<div id="drop">RELEASE TO INGEST — BOX BOX</div>
 <div id="toast"></div>
 
-<!-- ── three.js glacial scene ─────────────────────────────────────────── -->
+<!-- ── three.js: speed tunnel + carbon tyre ───────────────────────────── -->
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
 </script>
 <script type="module">
 import * as THREE from 'three';
 
-const canvas = document.getElementById('scene');
-const renderer = new THREE.WebGLRenderer({canvas, antialias:true});
+const renderer = new THREE.WebGLRenderer({canvas: document.getElementById('scene'), antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 const scene = new THREE.Scene();
-scene.fog = new THREE.FogExp2(0x040507, 0.14);
-const camera = new THREE.PerspectiveCamera(50, 1, .1, 100);
-camera.position.set(0, 0, 6);
+scene.fog = new THREE.FogExp2(0x08080a, 0.05);
+const camera = new THREE.PerspectiveCamera(60, 1, .1, 200);
+camera.position.set(0, 0, 8);
 
-// the ice core: nested wireframe icosahedra, additively glowing
-const core = new THREE.Group();
-core.add(new THREE.Mesh(
-  new THREE.IcosahedronGeometry(1.7, 1),
-  new THREE.MeshBasicMaterial({color:0xbfe3ff, wireframe:true, transparent:true, opacity:.30})));
-core.add(new THREE.Mesh(
-  new THREE.IcosahedronGeometry(1.25, 0),
-  new THREE.MeshBasicMaterial({color:0x7da8c8, wireframe:true, transparent:true, opacity:.14})));
-core.add(new THREE.Mesh(
-  new THREE.IcosahedronGeometry(0.6, 0),
-  new THREE.MeshBasicMaterial({color:0xdff1ff, transparent:true, opacity:.05})));
-scene.add(core);
-
-// drifting particle field (snow / data dust)
-const N = 1600, pos = new Float32Array(N*3);
-for (let i=0;i<N*3;i++) pos[i] = (Math.random()-.5)*16;
-const pts = new THREE.Points(
-  new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(pos,3)),
-  new THREE.PointsMaterial({color:0x9fc8e8, size:.02, transparent:true, opacity:.55,
-                            blending:THREE.AdditiveBlending, depthWrite:false}));
-scene.add(pts);
-
-// mouse parallax — camera eases toward the pointer
-let mx=0, my=0;
-addEventListener('pointermove', e=>{
-  mx = (e.clientX/innerWidth - .5); my = (e.clientY/innerHeight - .5);
-});
-
-function resize(){
-  renderer.setSize(innerWidth, innerHeight, false);
-  camera.aspect = innerWidth/innerHeight;
-  camera.updateProjectionMatrix();
+// the tyre: carbon torus + red rim ring + spokes
+const tyre = new THREE.Group();
+tyre.add(new THREE.Mesh(new THREE.TorusGeometry(2.1, .62, 10, 44),
+  new THREE.MeshBasicMaterial({color:0x35353c, wireframe:true, transparent:true, opacity:.34})));
+tyre.add(new THREE.Mesh(new THREE.TorusGeometry(1.42, .04, 8, 60),
+  new THREE.MeshBasicMaterial({color:0xe10600, transparent:true, opacity:.75})));
+const spokes = new THREE.Group();
+for (let i=0;i<5;i++){
+  const spoke = new THREE.Mesh(new THREE.BoxGeometry(.06,2.7,.06),
+    new THREE.MeshBasicMaterial({color:0x6a6a72, transparent:true, opacity:.5}));
+  spoke.rotation.z = i * Math.PI * 2 / 5;
+  spokes.add(spoke);
 }
+tyre.add(spokes);
+tyre.rotation.y = .55; tyre.position.x = 2.6;
+scene.add(tyre);
+
+// speed tunnel: particles streak toward the camera
+const N = 1400;
+const pos = new Float32Array(N*3), speed = new Float32Array(N);
+for (let i=0;i<N;i++){
+  pos[i*3] = (Math.random()-.5)*30;
+  pos[i*3+1] = (Math.random()-.5)*18;
+  pos[i*3+2] = -60 + Math.random()*70;
+  speed[i] = .12 + Math.random()*.3;
+}
+const geo = new THREE.BufferGeometry();
+geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+const pts = new THREE.Points(geo, new THREE.PointsMaterial({
+  color:0xbfc3cc, size:.05, transparent:true, opacity:.6,
+  blending:THREE.AdditiveBlending, depthWrite:false}));
+scene.add(pts);
+const red = new THREE.Points(geo.clone(), new THREE.PointsMaterial({
+  color:0xe10600, size:.03, transparent:true, opacity:.28,
+  blending:THREE.AdditiveBlending, depthWrite:false}));
+red.position.x = .2; scene.add(red);
+
+let mx=0,my=0;
+addEventListener('pointermove', e=>{ mx=(e.clientX/innerWidth-.5); my=(e.clientY/innerHeight-.5); });
+function resize(){ renderer.setSize(innerWidth,innerHeight,false);
+  camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); }
 addEventListener('resize', resize); resize();
 
-let busy = 0;                       // >0 while a query is in flight → spin faster
+let busy = 0;
 window.__setBusy = b => busy = b;
-const clock = new THREE.Clock();
 (function tick(){
-  const t = clock.getElapsedTime();
-  core.rotation.y = t * (.12 + busy*.7);
-  core.rotation.x = Math.sin(t*.21)*.25;
-  pts.rotation.y = -t*.014;
-  camera.position.x += (mx*1.4 - camera.position.x)*.04;
-  camera.position.y += (-my*1.0 - camera.position.y)*.04;
-  camera.lookAt(0,0,0);
+  const boost = 1 + busy*5;                       // the tunnel accelerates while working
+  const p = geo.attributes.position.array;
+  for (let i=0;i<N;i++){
+    p[i*3+2] += speed[i]*boost;
+    if (p[i*3+2] > 10) p[i*3+2] = -60;
+  }
+  geo.attributes.position.needsUpdate = true;
+  red.geometry.attributes.position.needsUpdate = true;
+  tyre.rotation.x += .004 + busy*.05;             // tyre spins up under load
+  camera.position.x += (mx*1.6 - camera.position.x)*.05;
+  camera.position.y += (-my*1.0 - camera.position.y)*.05;
+  camera.lookAt(0,0,-8);
   renderer.render(scene, camera);
   requestAnimationFrame(tick);
 })();
 </script>
 
-<!-- ── app logic (vanilla js) ─────────────────────────────────────────── -->
+<!-- ── app logic ──────────────────────────────────────────────────────── -->
 <script>
 const $ = s => document.querySelector(s);
 const feed = $('#feed'), hero = $('#hero'), toast = $('#toast');
+const history = [];                              // recent turns → follow-up context
 
 function note(msg, ms=3200){
   toast.textContent = msg; toast.classList.add('on');
   setTimeout(()=>toast.classList.remove('on'), ms);
 }
 
-// header status from /health
 fetch('/health').then(r=>r.json()).then(h=>{
   $('#stChunks').textContent = h.chunks + ' chunks';
   $('#stModel').textContent = h.generation_enabled ? h.models[0] : 'retrieval-only';
 });
 
-// mark citations like [sporting_regulations, p.37] inside answers
 const CITE = /\[([a-z_0-9]+),\s*p\.(\d+)\]/g;
 const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const fmtA = s => esc(s).replace(CITE, (_,d,p)=>`<span class="cite">[${d}, p.${p}]</span>`);
+const ms2s = v => v==null ? '—' : (v/1000).toFixed(2)+'s';
 
-function typewrite(el, html, done){         // reveal pre-rendered html chunk-wise
-  const step = Math.max(2, Math.round(html.length/220));
-  let i = 0;
-  (function w(){
-    i = Math.min(html.length, i+step);
-    el.innerHTML = html.slice(0, i);
-    if (i < html.length) setTimeout(w, 12); else done && done();
-  })();
+function gantryHTML(){
+  return `<div class="gantry">${'<div class="col"><div class="lamp"></div><div class="lamp"></div></div>'.repeat(5)}</div>
+          <div class="gantry-label label">forming up…</div>`;
 }
 
-$('#ask').addEventListener('submit', async e=>{
-  e.preventDefault();
-  const q = $('#q').value.trim();
+async function ask(q){
   if (!q) return;
-  $('#q').value = '';
   hero.classList.add('gone');
   window.__setBusy(1);
 
   const turn = document.createElement('div');
   turn.className = 'turn';
-  turn.innerHTML = `<div class="q">${esc(q)}</div>
-                    <div class="steps">retrieving <b>▸</b> reranking <b>▸</b> generating<span id="dots"></span></div>`;
+  turn.innerHTML = `<div class="q">${esc(q)}</div>${gantryHTML()}`;
   feed.appendChild(turn); feed.scrollTop = feed.scrollHeight;
-  const dots = turn.querySelector('#dots');
-  const anim = setInterval(()=>dots.textContent = '.'.repeat((dots.textContent.length+1)%4), 350);
+
+  // the five red lights come on one by one while the pipeline works
+  const cols = [...turn.querySelectorAll('.col')];
+  const glabel = turn.querySelector('.gantry-label');
+  let lit = 0;
+  const lights = setInterval(()=>{
+    if (lit < 5) cols[lit++].classList.add('on');
+    glabel.textContent = ['forming up…','retrieving…','fusing ranks…','reranking…','generating…'][Math.min(lit,4)];
+  }, 550);
+
+  let aDiv = null, raw = '', sources = [], model = null, timings = {};
+  const lightsOut = () => {                       // …and away we go
+    clearInterval(lights);
+    turn.querySelector('.gantry')?.remove();
+    turn.querySelector('.gantry-label')?.remove();
+    if (!aDiv){
+      aDiv = document.createElement('div'); aDiv.className = 'a';
+      aDiv.innerHTML = '<span class="cursor"></span>';
+      turn.appendChild(aDiv);
+    }
+  };
 
   try{
-    const r = await fetch('/query', {method:'POST',
-      headers:{'Content-Type':'application/json'}, body:JSON.stringify({question:q})});
-    const d = await r.json();
-    clearInterval(anim);
-    if (!r.ok) throw new Error(d.error || r.status);
+    const r = await fetch('/query/stream', {method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({question:q, history: history.slice(-3)})});
+    if (!r.ok || !r.body) throw new Error('HTTP ' + r.status);
 
-    const aHtml = d.answer
-      ? esc(d.answer).replace(CITE, (_,doc,p)=>`<span class="cite">[${doc}, p.${p}]</span>`)
-      : `<span style="color:var(--dim)">${esc(d.note || 'generation unavailable — showing sources only')}</span>`;
-
-    const srcChips = d.sources.map((s,i)=>
-      `<button class="chip" data-i="${i}">${s.doc} · p.${s.page}</button>`).join('');
-    const excerpts = d.sources.map((s,i)=>
-      `<div class="excerpt" data-i="${i}">score ${s.score} — ${esc(s.text)}…</div>`).join('');
-
-    turn.innerHTML = `<div class="q">${esc(q)}</div><div class="a"></div>
-      <div class="meta">${srcChips}${d.model ? `<span class="chip model">${esc(d.model)}</span>`:''}</div>
-      ${excerpts}`;
-    typewrite(turn.querySelector('.a'), aHtml);
-    turn.querySelectorAll('.chip[data-i]').forEach(ch=>ch.addEventListener('click', ()=>
-      turn.querySelector(`.excerpt[data-i="${ch.dataset.i}"]`).classList.toggle('open')));
+    const reader = r.body.getReader(), dec = new TextDecoder();
+    let buf = '';
+    while (true){
+      const {done, value} = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, {stream:true});
+      let idx;
+      while ((idx = buf.indexOf('\n\n')) >= 0){    // parse SSE frames
+        const frame = buf.slice(0, idx); buf = buf.slice(idx+2);
+        const ev = /event: (\w+)/.exec(frame)?.[1];
+        const data = JSON.parse(/data: (.*)/.exec(frame)?.[1] || '{}');
+        if (ev === 'sources'){ sources = data.sources; timings = data.timings; }
+        else if (ev === 'model'){ model = data.model; lightsOut(); }
+        else if (ev === 'token'){
+          lightsOut();
+          raw += data.t;
+          aDiv.innerHTML = fmtA(raw) + '<span class="cursor"></span>';
+          feed.scrollTop = feed.scrollHeight;
+        }
+        else if (ev === 'error'){ throw new Error(data.error); }
+        else if (ev === 'done'){
+          Object.assign(timings, data.timings || {});
+          model = model || data.model;
+          lightsOut();
+          if (!raw) aDiv.innerHTML = `<span style="color:var(--dim)">${esc(data.note || 'no answer — sources below')}</span>`;
+          else aDiv.innerHTML = fmtA(raw);
+          finishTurn(turn, q, raw, sources, model, timings);
+        }
+      }
+    }
   }catch(err){
-    clearInterval(anim);
-    turn.innerHTML += `<div class="a" style="color:#e08a8a">error — ${esc(String(err.message||err))}</div>`;
+    lightsOut();
+    aDiv.innerHTML = `<span style="color:#ff6b63">red flag — ${esc(String(err.message||err))}</span>`;
   }finally{
     window.__setBusy(0);
     feed.scrollTop = feed.scrollHeight;
   }
+}
+
+function finishTurn(turn, q, answer, sources, model, t){
+  const chips = sources.map((s,i)=>
+    `<button class="chip" data-i="${i}"><span class="pos">P${i+1}</span>${s.doc} · p.${s.page}</button>`).join('');
+  const excerpts = sources.map((s,i)=>
+    `<div class="excerpt" data-i="${i}">score ${s.score} — ${esc(s.text)}…</div>`).join('');
+  const total = (t.retrieve_ms||0)+(t.rerank_ms||0)+(t.generate_ms||0);
+  turn.insertAdjacentHTML('beforeend',
+    `<div class="meta">${chips}${model?`<span class="chip eng">${esc(model)}</span>`:''}</div>
+     <div class="sectors">
+       <span class="s1">S1 retrieve <b>${ms2s(t.retrieve_ms)}</b></span>
+       <span class="s2">S2 rerank <b>${ms2s(t.rerank_ms)}</b></span>
+       <span class="s3">S3 generate <b>${ms2s(t.generate_ms)}</b></span>
+       <span>LAP <b>${ms2s(total)}</b></span>
+     </div>${excerpts}`);
+  turn.querySelectorAll('.chip[data-i]').forEach(ch=>ch.addEventListener('click', ()=>
+    turn.querySelector(`.excerpt[data-i="${ch.dataset.i}"]`).classList.toggle('open')));
+  if (model) $('#stModel').textContent = model;
+  if (answer) history.push({q, a: answer});
+}
+
+$('#ask').addEventListener('submit', e=>{
+  e.preventDefault();
+  const q = $('#q').value.trim(); $('#q').value = '';
+  ask(q);
 });
+document.querySelectorAll('.ex').forEach(b=>b.addEventListener('click', ()=>ask(b.textContent)));
 
 // ── PDF ingest: button + drag-and-drop ─────────────────────────────────
 async function ingest(file){
   if (!file || !file.name.toLowerCase().endsWith('.pdf')) return note('PDF FILES ONLY');
-  note(`INGESTING ${file.name.toUpperCase()} …`, 60000);
+  note(`BOX BOX — INGESTING ${file.name.toUpperCase()} …`, 60000);
   window.__setBusy(1);
   const fd = new FormData(); fd.append('file', file);
   try{
@@ -278,7 +372,7 @@ async function ingest(file){
     const d = await r.json();
     if (!r.ok) throw new Error(d.error || r.status);
     $('#stChunks').textContent = d.total_chunks + ' chunks';
-    note(`INGESTED — +${d.new_chunks} CHUNKS · CORPUS ${d.total_chunks}`);
+    note(`IN AND OUT — +${d.new_chunks} CHUNKS · CORPUS ${d.total_chunks}`);
   }catch(err){ note('INGEST FAILED — ' + String(err.message||err)); }
   finally{ window.__setBusy(0); }
 }
@@ -286,12 +380,12 @@ $('#uploadBtn').addEventListener('click', ()=>$('#file').click());
 $('#file').addEventListener('change', e=>ingest(e.target.files[0]));
 
 const drop = $('#drop');
-let dragDepth = 0;
-addEventListener('dragenter', e=>{e.preventDefault(); if(++dragDepth) drop.classList.add('on');});
+let depth = 0;
+addEventListener('dragenter', e=>{e.preventDefault(); if(++depth) drop.classList.add('on');});
 addEventListener('dragover', e=>e.preventDefault());
-addEventListener('dragleave', e=>{e.preventDefault(); if(--dragDepth<=0){dragDepth=0;drop.classList.remove('on');}});
+addEventListener('dragleave', e=>{e.preventDefault(); if(--depth<=0){depth=0;drop.classList.remove('on');}});
 addEventListener('drop', e=>{
-  e.preventDefault(); dragDepth=0; drop.classList.remove('on');
+  e.preventDefault(); depth=0; drop.classList.remove('on');
   ingest(e.dataTransfer.files[0]);
 });
 </script>

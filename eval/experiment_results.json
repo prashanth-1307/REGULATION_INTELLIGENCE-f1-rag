@@ -2,57 +2,64 @@
  {
   "chunk_size": 512,
   "strategy": "dense-only",
-  "hit_rate@5": 0.8717948717948718,
-  "mrr@5": 0.6670940170940172,
-  "s_per_query": 0.036867319009242915
+  "hit_rate@5": 0.803921568627451,
+  "mrr@5": 0.602777777777778,
+  "s_per_query": 0.03173305707819322
  },
  {
   "chunk_size": 512,
   "strategy": "hybrid (RRF)",
-  "hit_rate@5": 0.9487179487179487,
-  "mrr@5": 0.7886752136752138,
-  "s_per_query": 0.004783321649600298
+  "hit_rate@5": 0.9117647058823529,
+  "mrr@5": 0.7419934640522876,
+  "s_per_query": 0.005746607686959061
  },
  {
   "chunk_size": 512,
   "strategy": "hybrid + rerank",
-  "hit_rate@5": 0.9615384615384616,
-  "mrr@5": 0.8273504273504273,
-  "s_per_query": 0.4325241645177205
+  "hit_rate@5": 0.9215686274509803,
+  "mrr@5": 0.7911764705882351,
+  "s_per_query": 0.35640210731356753
  },
  {
   "chunk_size": 256,
   "strategy": "dense-only",
-  "hit_rate@5": 0.8717948717948718,
-  "mrr@5": 0.6756410256410258,
-  "s_per_query": 0.004403844857827211
+  "hit_rate@5": 0.8333333333333334,
+  "mrr@5": 0.6205882352941179,
+  "s_per_query": 0.0023833139269959693
  },
  {
   "chunk_size": 256,
   "strategy": "hybrid (RRF)",
-  "hit_rate@5": 0.8717948717948718,
-  "mrr@5": 0.7508547008547009,
-  "s_per_query": 0.007834963309459196
+  "hit_rate@5": 0.8529411764705882,
+  "mrr@5": 0.7130718954248365,
+  "s_per_query": 0.0073378717198091395
  },
  {
   "chunk_size": 256,
   "strategy": "hybrid + rerank",
-  "hit_rate@5": 0.9487179487179487,
-  "mrr@5": 0.8188034188034188,
-  "s_per_query": 0.22825547670706725
+  "hit_rate@5": 0.9509803921568627,
+  "mrr@5": 0.7947712418300653,
+  "s_per_query": 0.2209331381554697
  },
  {
   "chunk_size": 512,
   "strategy": "hybrid @20 (ceiling)",
-  "hit_rate@5": 0.9871794871794872,
+  "hit_rate@5": 0.9705882352941176,
   "mrr@5": null,
   "s_per_query": null
  },
  {
   "chunk_size": 256,
   "strategy": "hybrid @20 (ceiling)",
-  "hit_rate@5": 1.0,
+  "hit_rate@5": 0.9901960784313726,
   "mrr@5": null,
+  "s_per_query": null
+ },
+ {
+  "chunk_size": 256,
+  "strategy": "hybrid + rerank (paraphrased Qs)",
+  "hit_rate@5": 0.5686274509803921,
+  "mrr@5": 0.3553921568627451,
   "s_per_query": null
  }
 ]

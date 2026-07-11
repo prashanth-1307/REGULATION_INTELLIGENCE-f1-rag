@@ -13,40 +13,54 @@ evaluation pipeline that proves the system works with numbers, not vibes.
 
 ## 📊 Results (the part almost nobody has)
 
-Measured on **78 manually verified questions** with exact page-level ground
+Measured on **102 manually verified questions** with exact page-level ground
 truth (a *hit* requires retrieving the right **page** of the right
-**document**), plus 12 unanswerable trap questions. Full methodology in
+**document**), plus 17 unanswerable trap questions — 119 in total, spanning
+all 8 documents. Full methodology in
 [notebook 06](notebooks/06_eval_dataset.ipynb) and
 [notebook 08](notebooks/08_experiments.ipynb).
 
 | Chunk size | Strategy | Hit rate@5 | MRR@5 |
 |---|---|---|---|
-| 512 tok | dense-only | 87.2% | 0.667 |
-| 512 tok | hybrid (RRF) | 94.9% | 0.789 |
-| 512 tok | **hybrid + rerank** | **96.2%** | **0.827** |
-| 256 tok | dense-only | 87.2% | 0.676 |
-| 256 tok | hybrid (RRF) | 87.2% | 0.751 |
-| 256 tok | hybrid + rerank | 94.9% | 0.819 |
-
-*(Measured on the full 8-document, 1,210-chunk corpus. On the original
-3-document corpus the same pipeline scored 97.4% / 0.849 — doubling the
-corpus doubled the distractors and cost ~1 point, while dense-only lost ~4:
-the hybrid+rerank advantage grows as the corpus grows.)*
+| 256 tok | dense-only | 83.3% | 0.621 |
+| 256 tok | hybrid (RRF) | 85.3% | 0.713 |
+| 256 tok | **hybrid + rerank** *(default)* | **95.1%** | **0.795** |
+| 512 tok | dense-only | 80.4% | 0.603 |
+| 512 tok | hybrid (RRF) | 91.2% | 0.742 |
+| 512 tok | hybrid + rerank | 92.2% | 0.791 |
 
 **What the table says:**
 
-- **Hybrid retrieval is the biggest single lift**: +7.7 points of hit rate
-  over dense-only at 512 tokens (87.2% → 94.9%). BM25 rescues exact-token
-  queries (article numbers like `C8.5.4`, acronyms, verbatim phrases) that
-  embeddings blur.
-- **The reranker converts recall into precision**: +1.3 further points of hit
-  rate and MRR 0.789 → 0.827 (evidence moves toward rank 1, where the LLM
-  pays most attention); it also rescues the fragmented 256-token config
-  (+7.7 points).
-- **Candidate recall @20 is 98.7%** — the gold page is almost always
-  *somewhere* in hybrid's top 20; ranking it into the top 5 is the remaining
-  game.
-- **512-token chunks edge out 256** on this corpus (96.2% vs 94.9%).
+- **Hybrid retrieval and the reranker together lift hit rate from ~82% to
+  95%.** BM25 rescues exact-token queries (article numbers like `C8.5.4`,
+  acronyms, verbatim phrases) that embeddings blur; the cross-encoder then
+  pushes the right page toward rank 1.
+- **The reranker earns its keep most at 256 tokens** — it lifts that config
+  from 85.3% → 95.1% hit@5 (+9.8 points). Smaller chunks give the
+  cross-encoder cleaner units to score, which is why 256+rerank is the default
+  and beats 512+rerank (92.2%). On the earlier 3-document corpus 512 won; more
+  documents flipped it — an argument for measuring, not assuming.
+- **Candidate recall @20 is 99.0%** — the gold page is almost always
+  *somewhere* in hybrid's top 20; ranking it into the top 5 is the reranker's job.
+
+### Robustness: when users don't speak "regulation"
+
+The eval questions were written *from* the corpus, so their wording overlaps
+the source text — which flatters retrieval. To measure the effect, every
+answerable question was LLM-paraphrased into casual fan-speak (*"What is the
+minimum mass of the car during Qualifying?"* → *"how heavy does an f1 car have
+to be in quali?"*) and retrieval was re-run:
+
+| Question wording | Hit rate@5 | MRR@5 |
+|---|---|---|
+| Original (corpus-derived) | 95.1% | 0.795 |
+| **Paraphrased (natural)** | **56.9%** | 0.355 |
+
+That **38-point drop is the most honest number in this repo.** It's a *lower
+bound* on real robustness (the paraphrases are aggressive and some drift in
+meaning), but it quantifies what most RAG demos hide: scores measured on
+corpus-derived questions overstate real-world performance. The paraphrases are
+committed in `eval/paraphrases.json` for inspection.
 
 **Generation quality** (Gemini, LLM-as-judge on a seeded 20-question subset —
 15 answerable + 5 unanswerable traps; judge runs on a different model than the
@@ -68,11 +82,11 @@ that wrote the answers. They were also measured against the original
 table above is the load-bearing evidence.)
 
 Generation runs on **Gemini** (REST, no SDK) behind a free-tier-aware fallback
-chain — `gemini-3.5-flash → 3.1-flash-lite → 3-flash → gemma-4-31b-it` — that
-honors per-minute `retryDelay`s and drops to the next model on daily-quota
-429s. The chain order came from reading the actual quota dashboard: flagship
-flashes get 20 requests/day free; the lite models get 500–1,500
-(see [JOURNEY.md](JOURNEY.md), Entry 12).
+chain — `gemini-3.5-flash → 3.1-flash-lite → 2.5-flash → gemma-4-31b-it` — that
+honors per-minute `retryDelay`s, benches a model on daily-quota 429s, and skips
+model ids that 404. The chain order came from reading the actual quota
+dashboard: flagship flashes get 20 requests/day free; the lite models get
+500–1,500 (see [JOURNEY.md](JOURNEY.md), Entry 12).
 
 ---
 
@@ -82,7 +96,7 @@ flashes get 20 requests/day free; the lite models get 500–1,500
 flowchart LR
     subgraph Ingestion["01–02 · Offline indexing"]
         PDF[FIA PDFs] --> Parse["PyMuPDF parse<br/>+ header/ligature cleaning<br/>(page numbers preserved)"]
-        Parse --> Chunk["Recursive chunking<br/>512 tok / 64 overlap<br/>(configurable)"]
+        Parse --> Chunk["Recursive chunking<br/>256 tok / 32 overlap<br/>(configurable)"]
         Chunk --> Embed["bge embeddings"] --> Q[(Qdrant)]
         Chunk --> BM[(BM25 index)]
     end
@@ -95,17 +109,17 @@ flowchart LR
         RR --> LLM["Gemini (fallback chain)<br/>+ citation rules + refusal instruction"]
         LLM --> A["Answer with [doc, p.N] citations"]
     end
-    Eval["06–08 · Eval: 90 verified Qs<br/>hit@5, MRR, LLM-judge"] -.measures.-> Query
+    Eval["06–08 · Eval: 119 verified Qs<br/>hit@5, MRR, LLM-judge"] -.measures.-> Query
 ```
 
 ## Why this project stands out
 
 1. **The results table above** — ablations over 6 configurations on a
    page-level-verified eval set.
-2. **A machine-verified eval dataset** — all 78 answerable questions carry an
+2. **A machine-verified eval dataset** — all 102 answerable questions carry an
    exact quote + page that a checker asserts against the corpus
    ([eval/eval_set.json](eval/eval_set.json)). No unverifiable gold answers.
-3. **Unanswerable-question handling** — 12 trap questions measure whether the
+3. **Unanswerable-question handling** — 17 trap questions measure whether the
    "answer only from context" instruction survives temptation.
 4. **Page-level citations** that are *checkable*: the eval regex-extracts every
    `[doc, p.N]` and verifies the cited page was actually retrieved.
@@ -121,8 +135,8 @@ flowchart LR
 │   ├── 02_indexing.ipynb       ← chunks → bge vectors → Qdrant
 │   ├── 03_hybrid_retrieval.ipynb ← dense + BM25 + RRF
 │   ├── 04_reranking.ipynb      ← cross-encoder top-20 → top-5
-│   ├── 05_generation.ipynb     ← Claude + citations + refusals
-│   ├── 06_eval_dataset.ipynb   ← the 90-question eval set, verified
+│   ├── 05_generation.ipynb     ← Gemini + citations + refusals
+│   ├── 06_eval_dataset.ipynb   ← the 119-question eval set, verified
 │   ├── 07_evaluation.ipynb     ← hit@5, MRR, LLM-judge (one command)
 │   ├── 08_experiments.ipynb    ← the ablation table above
 │   └── 09_flask_api.ipynb      ← writes+tests app/server.py & UI & Docker files
@@ -131,9 +145,9 @@ flowchart LR
 │   ├── static/index.html       ← the WebGL UI (generated by nb 09)
 │   └── system_prompt.txt       ← the generation rules
 ├── eval/
-│   ├── eval_set.json           ← 78 answerable + 12 unanswerable questions
+│   ├── eval_set.json           ← 102 answerable + 17 unanswerable questions
 │   ├── experiment_results.json / results_table.md
-├── data/raw/                   ← the three FIA PDFs
+├── data/raw/                   ← the eight FIA regulation PDFs
 ├── data/processed/             ← pages.json, chunks_{512,256}.json
 ├── config.json                 ← every knob in one place
 ├── JOURNEY.md                  ← the build journal
@@ -161,11 +175,13 @@ echo 'GOOGLE_API_KEY=…' > .env             # optional — retrieval works with
 python app/server.py                        # → http://localhost:8008
 ```
 
-The UI at `http://localhost:8008` is a single dark WebGL page (design brief:
-igloo.inc): ask questions in the dock, click citation chips to see the
-underlying regulation excerpt, and **drop any PDF onto the page** to ingest it
-into the live corpus. The header badge shows which Gemini model answered each
-question — with free-tier quotas, it changes as the chain falls back.
+The UI at `http://localhost:8008` is a single Formula-1-themed WebGL page:
+a spinning carbon tyre and a speed-tunnel that accelerates while the pipeline
+works, a five-light start gantry that goes "lights out" when the answer lands,
+citation chips styled as tyre compounds, and a telemetry-style latency readout.
+Ask in the dock, click a chip to see the regulation excerpt behind a claim, or
+**drop any PDF onto the page** to ingest it live. Answers stream token-by-token,
+and the engine badge shows which Gemini model responded as the chain falls back.
 
 ### REST API
 
@@ -198,16 +214,17 @@ change), reranker, RRF constant, top-k values, and the Gemini fallback chain
 
 ## Honest limitations
 
-- Generation metrics were measured on a seeded 20-question subset (free-tier
-  daily quotas) with the judge caveats noted above; `RUN_GENERATION_SUBSET =
-  None` in notebook 07 runs all 90.
-- The eval questions were written *from* the corpus text, which makes the
-  retrieval task easier than fully-natural user questions; the trade is exact,
-  machine-verifiable page-level ground truth. All 78 questions also target the
-  original 3 documents — the 5 newer documents are indexed (and add
-  distractors) but aren't yet question sources.
-- `/ingest` uses simple fixed-window chunking, not the full cleaning pipeline
-  (FIA-specific header rules don't generalise to arbitrary PDFs).
+- The eval questions were written *from* the corpus text, which flatters
+  retrieval; the paraphrase robustness table above quantifies the gap (95% →
+  57%). The trade for corpus-derived wording is exact, machine-verifiable
+  page-level ground truth.
+- Generation metrics are LLM-as-judge, not human-graded. The judge (Gemma)
+  runs on a different model family than the answerer (Gemini) to avoid
+  self-preference, and binomial metrics carry 95% confidence intervals — but
+  an LLM judge is still a proxy for human judgment.
 - The FIA International Sporting Code is deliberately excluded: the official
   PDF is bilingual (French/English side by side), which scrambles text
   extraction.
+- Answers span a single page at most (chunks never cross page boundaries — a
+  deliberate trade for exact citations), so genuinely multi-page or multi-hop
+  questions are out of scope.

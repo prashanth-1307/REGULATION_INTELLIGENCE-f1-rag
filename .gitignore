@@ -15,3 +15,11 @@ __pycache__/
 
 # virtualenv
 .venv/
+
+
+# personal prep — kept locally, not published (per user request)
+PRESENTING.md
+
+# stray files from an unrelated project (do not track)
+vm_simulator.py
+tlb_performance.png

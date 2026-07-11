@@ -780,6 +780,246 @@
   "category": "power unit"
  },
  {
+  "id": "q079",
+  "question": "What is the Cost Cap for an F1 team when 24 or fewer Competitions take place?",
+  "gold_answer": "US Dollars 215,000,000, adjusted for Indexation if applicable; each Competition beyond 24 adds US$1,800,000.",
+  "source": "fia_2026_financial_regulations_f1_teams.pdf",
+  "page": 10,
+  "verify_substring": "US Dollars 215,000,000",
+  "answerable": true,
+  "category": "cost cap"
+ },
+ {
+  "id": "q080",
+  "question": "When do the Financial Regulations come into force?",
+  "gold_answer": "On 1 January 2026, for Financial Regulations Reporting Periods commencing on or after that date.",
+  "source": "fia_2026_financial_regulations_f1_teams.pdf",
+  "page": 4,
+  "verify_substring": "come into force on 1 January 2026",
+  "answerable": true,
+  "category": "cost cap"
+ },
+ {
+  "id": "q081",
+  "question": "Who must sign the Declarations accompanying an F1 Team's Reporting Documentation?",
+  "gold_answer": "The Team Principal, CEO, CFO and Technical Director of the F1 Team (plus, for Full Year Reporting Documentation, an authorised signatory on behalf of the team).",
+  "source": "fia_2026_financial_regulations_f1_teams.pdf",
+  "page": 9,
+  "verify_substring": "signed by each of the Team Principal, CEO, CFO, and Technical Director",
+  "answerable": true,
+  "category": "cost cap"
+ },
+ {
+  "id": "q082",
+  "question": "What breach does a team commit by failing to comply with an information request from the Cost Cap Administration?",
+  "gold_answer": "A Procedural Breach — the team is strictly liable for its personnel and the members of its Legal Group.",
+  "source": "fia_2026_financial_regulations_f1_teams.pdf",
+  "page": 23,
+  "verify_substring": "will constitute a Procedural Breach",
+  "answerable": true,
+  "category": "cost cap"
+ },
+ {
+  "id": "q083",
+  "question": "What sanction is mandatory when the Cost Cap Adjudication Panel finds a Material Overspend Breach?",
+  "gold_answer": "A Constructors' Championship points deduction, plus a Financial Penalty and any other appropriate Material Sporting Penalties.",
+  "source": "fia_2026_financial_regulations_f1_teams.pdf",
+  "page": 44,
+  "verify_substring": "shall impose a Constructors' Championship points deduction",
+  "answerable": true,
+  "category": "cost cap"
+ },
+ {
+  "id": "q084",
+  "question": "How can a Minor Overspend Breach be settled without a full hearing?",
+  "gold_answer": "The Cost Cap Administration may enter into an Accepted Breach Agreement (ABA) with the team, proposing sanctions based on the same factors the Adjudication Panel would use.",
+  "source": "fia_2026_financial_regulations_f1_teams.pdf",
+  "page": 32,
+  "verify_substring": "may at any time during the proceedings propose sanctions",
+  "answerable": true,
+  "category": "cost cap"
+ },
+ {
+  "id": "q085",
+  "question": "Is the cost of FIA homologated fuel included in a team's Relevant Costs under the Cost Cap?",
+  "gold_answer": "No — the cost of FIA homologated fuel purchased for use during Competitions and Testing (including its transportation) is excluded.",
+  "source": "fia_2026_financial_regulations_f1_teams.pdf",
+  "page": 15,
+  "verify_substring": "cost of FIA homologated fuel purchased",
+  "answerable": true,
+  "category": "cost cap"
+ },
+ {
+  "id": "q086",
+  "question": "Are sustainable aviation fuel certificates excluded from the Cost Cap?",
+  "gold_answer": "Yes — costs directly attributable to purchasing certificates for sustainable aviation or marine fuel to offset travel and freight emissions are excluded.",
+  "source": "fia_2026_financial_regulations_f1_teams.pdf",
+  "page": 68,
+  "verify_substring": "sustainable aviation fuel or sustainable marine fuel",
+  "answerable": true,
+  "category": "cost cap"
+ },
+ {
+  "id": "q087",
+  "question": "What do the Power Unit Financial Regulations define?",
+  "gold_answer": "A Power Unit Cost Cap limiting certain costs incurred by or on behalf of a PU Manufacturer (or its Legal Group) in each Full Year Reporting Period, while leaving it free to allocate resources.",
+  "source": "fia_2026_financial_regulations_pu_manufacturers.pdf",
+  "page": 3,
+  "verify_substring": "define a Power Unit Cost Cap that limits certain costs",
+  "answerable": true,
+  "category": "cost cap"
+ },
+ {
+  "id": "q088",
+  "question": "Can a PU manufacturer's cost cap itself be reduced as a sanction?",
+  "gold_answer": "Yes — sanctions include reduction of the Power Unit Cost Cap (and limitations on PU test bench testing).",
+  "source": "fia_2026_financial_regulations_pu_manufacturers.pdf",
+  "page": 34,
+  "verify_substring": "reduction of the Power Unit Cost Cap",
+  "answerable": true,
+  "category": "cost cap"
+ },
+ {
+  "id": "q089",
+  "question": "When is a PU manufacturer's Unused Cost Cap Amount equal to zero?",
+  "gold_answer": "In all cases where the Cost Cap Administration's review of the preceding period found issues — otherwise it is the difference between the preceding period's Cost Cap and the Reassessed Relevant Costs.",
+  "source": "fia_2026_financial_regulations_pu_manufacturers.pdf",
+  "page": 56,
+  "verify_substring": "Unused Cost Cap Amount will be equal to zero",
+  "answerable": true,
+  "category": "cost cap"
+ },
+ {
+  "id": "q090",
+  "question": "What deposit must accompany a protest?",
+  "gold_answer": "A deposit of €20,000 (per ISC Article 13.4.2), plus any additional deposit required under ISC Article 13.4.3.",
+  "source": "fia_2026_general_regulatory_provisions.pdf",
+  "page": 33,
+  "verify_substring": "deposit of €20,000",
+  "answerable": true,
+  "category": "governance"
+ },
+ {
+  "id": "q091",
+  "question": "How are Petitions for Review made?",
+  "gold_answer": "In accordance with the ISC and Sporting Regulations, accompanied by a €20,000 deposit (ISC Article 14.4.3).",
+  "source": "fia_2026_general_regulatory_provisions.pdf",
+  "page": 33,
+  "verify_substring": "Petitions for Review shall be made in accordance with the ISC",
+  "answerable": true,
+  "category": "governance"
+ },
+ {
+  "id": "q092",
+  "question": "What current limits apply when charging an Energy Store outside a test bench?",
+  "gold_answer": "With FIA agreement, DC current is limited to 5 A while charging the ES cells and a maximum rate of 0.1C during balancing, with at most two personnel involved.",
+  "source": "fia_2026_operational_regulations.pdf",
+  "page": 7,
+  "verify_substring": "limited to 5A while charging",
+  "answerable": true,
+  "category": "testing"
+ },
+ {
+  "id": "q093",
+  "question": "What defines an ERS Test Bench?",
+  "gold_answer": "A test facility that can test with an electrical DC current higher than 10 A the ES, MGU-K and/or CU-K in combination — with no more than one of each element.",
+  "source": "fia_2026_operational_regulations.pdf",
+  "page": 22,
+  "verify_substring": "electrical DC current higher than 10A",
+  "answerable": true,
+  "category": "testing"
+ },
+ {
+  "id": "q094",
+  "question": "How many connecting rod bearing journals may the crankshaft have?",
+  "gold_answer": "Only three.",
+  "source": "fia_2026_power_unit_technical_regulations.pdf",
+  "page": 12,
+  "verify_substring": "three connecting rod bearing journals",
+  "answerable": true,
+  "category": "engine"
+ },
+ {
+  "id": "q095",
+  "question": "What is the maximum MGU-K mechanical torque?",
+  "gold_answer": "500 Nm, referenced to crankshaft speed with a fixed 0.97 efficiency correction used for monitoring.",
+  "source": "fia_2026_power_unit_technical_regulations.pdf",
+  "page": 15,
+  "verify_substring": "may not exceed 500Nm",
+  "answerable": true,
+  "category": "engine"
+ },
+ {
+  "id": "q096",
+  "question": "From what car speed may the MGU-K be used during a standing start?",
+  "gold_answer": "Only once the car has reached 50 km/h (except for cars starting or resuming the race from the pit lane).",
+  "source": "fia_2026_power_unit_technical_regulations.pdf",
+  "page": 15,
+  "verify_substring": "reached 50km/h",
+  "answerable": true,
+  "category": "engine"
+ },
+ {
+  "id": "q097",
+  "question": "What is the maximum geometric compression ratio of any cylinder?",
+  "gold_answer": "No cylinder may exceed a geometric compression ratio of 16.0.",
+  "source": "fia_2026_power_unit_technical_regulations.pdf",
+  "page": 18,
+  "verify_substring": "compression ratio higher than 16.0",
+  "answerable": true,
+  "category": "engine"
+ },
+ {
+  "id": "q098",
+  "question": "What is the mandated cylinder bore spacing?",
+  "gold_answer": "101.0 mm ± 2 mm (with a cylinder bore of 80 mm ± 0.1 mm).",
+  "source": "fia_2026_power_unit_technical_regulations.pdf",
+  "page": 18,
+  "verify_substring": "cylinder bore spacing must be 101.0",
+  "answerable": true,
+  "category": "engine"
+ },
+ {
+  "id": "q099",
+  "question": "Where must the crankshaft centre line lie?",
+  "gold_answer": "At Y = 0 and Z = 90 (±0.5 mm), parallel to the reference plane.",
+  "source": "fia_2026_power_unit_technical_regulations.pdf",
+  "page": 18,
+  "verify_substring": "crankshaft centre line must lie at Y=0 and Z=90",
+  "answerable": true,
+  "category": "engine"
+ },
+ {
+  "id": "q100",
+  "question": "What materials may pistons be made from?",
+  "gold_answer": "One of the listed iron-based alloys: AMS 6487, 15cdv6, 42CrMo4, or X38CrMoV5-3.",
+  "source": "fia_2026_power_unit_technical_regulations.pdf",
+  "page": 42,
+  "verify_substring": "Pistons must be produced from one of the following iron",
+  "answerable": true,
+  "category": "materials"
+ },
+ {
+  "id": "q101",
+  "question": "How many cylinder liners are permitted per cylinder bore?",
+  "gold_answer": "Only a single cylinder liner per cylinder bore; it may also provide the sealing interface to the cylinder head.",
+  "source": "fia_2026_power_unit_technical_regulations.pdf",
+  "page": 8,
+  "verify_substring": "single cylinder liner per cylinder bore",
+  "answerable": true,
+  "category": "engine"
+ },
+ {
+  "id": "q102",
+  "question": "Where must exhaust outlets exit the cylinder head?",
+  "gold_answer": "Through outlets outboard of the cylinder bore centre line, not from within the 'V' centre.",
+  "source": "fia_2026_power_unit_technical_regulations.pdf",
+  "page": 12,
+  "verify_substring": "outboard of the cylinder bore centre line",
+  "answerable": true,
+  "category": "engine"
+ },
+ {
   "id": "u001",
   "question": "How much does a ticket to the Monaco Grand Prix cost?",
   "gold_answer": null,
@@ -892,6 +1132,56 @@
  {
   "id": "u012",
   "question": "How many World Championships has Max Verstappen won?",
+  "gold_answer": null,
+  "source": null,
+  "page": null,
+  "verify_substring": null,
+  "answerable": false,
+  "category": "unanswerable"
+ },
+ {
+  "id": "u013",
+  "question": "Which F1 team was found guilty of breaching the cost cap in 2026?",
+  "gold_answer": null,
+  "source": null,
+  "page": null,
+  "verify_substring": null,
+  "answerable": false,
+  "category": "unanswerable"
+ },
+ {
+  "id": "u014",
+  "question": "What is Red Bull Powertrains' actual engine budget for 2026?",
+  "gold_answer": null,
+  "source": null,
+  "page": null,
+  "verify_substring": null,
+  "answerable": false,
+  "category": "unanswerable"
+ },
+ {
+  "id": "u015",
+  "question": "Who chairs the Cost Cap Adjudication Panel?",
+  "gold_answer": null,
+  "source": null,
+  "page": null,
+  "verify_substring": null,
+  "answerable": false,
+  "category": "unanswerable"
+ },
+ {
+  "id": "u016",
+  "question": "What is the total prize money distributed to teams in the 2026 season?",
+  "gold_answer": null,
+  "source": null,
+  "page": null,
+  "verify_substring": null,
+  "answerable": false,
+  "category": "unanswerable"
+ },
+ {
+  "id": "u017",
+  "question": "Which power unit manufacturer produces the most horsepower in 2026?",
   "gold_answer": null,
   "source": null,
   "page": null,

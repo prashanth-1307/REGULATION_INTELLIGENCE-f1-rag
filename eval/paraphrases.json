@@ -1,0 +1,512 @@
+[
+ {
+  "id": "q001",
+  "original": "What is the speed limit in the pit lane during a Competition?",
+  "paraphrase": "how fast can f1 cars drive through the pits"
+ },
+ {
+  "id": "q002",
+  "original": "What helmet standards must team personnel working on a car in the pit lane meet during pit stops?",
+  "paraphrase": "what kind of head protection do pit crew members have to wear during races?"
+ },
+ {
+  "id": "q003",
+  "original": "From what age are people allowed in the pit lane during sessions?",
+  "paraphrase": "how old do you have to be to go into the f1 pit lane while cars are on track"
+ },
+ {
+  "id": "q004",
+  "original": "When is a driver judged to have left the track?",
+  "paraphrase": "how many tires need to be off the racing surface for an f1 penalty"
+ },
+ {
+  "id": "q005",
+  "original": "What safety equipment must drivers wear in every session?",
+  "paraphrase": "what do f1 drivers have to wear to stay safe when driving"
+ },
+ {
+  "id": "q006",
+  "original": "What must a driver do to serve a 5-second time penalty?",
+  "paraphrase": "how do f1 drivers take their 5 second penalty during a race?"
+ },
+ {
+  "id": "q007",
+  "original": "What happens when a driver collects five reprimands in a season?",
+  "paraphrase": "what is the penalty if an f1 driver gets 5 warnings in one year"
+ },
+ {
+  "id": "q008",
+  "original": "How many drivers may a Competitor use in Races during a Championship?",
+  "paraphrase": "what is the maximum number of people a team can have drive their car all season"
+ },
+ {
+  "id": "q009",
+  "original": "At a Competition without a sprint session, until when may a team change a driver?",
+  "paraphrase": "how late can a f1 team swap a driver if there is no sprint race?"
+ },
+ {
+  "id": "q010",
+  "original": "How is the classification of a free practice session determined?",
+  "paraphrase": "how do they rank drivers in f1 practice sessions"
+ },
+ {
+  "id": "q011",
+  "original": "How long is SQ1 and how many cars are eliminated at the end of it?",
+  "paraphrase": "what is the duration of the first sprint qualifying session and how many drivers get knocked out?"
+ },
+ {
+  "id": "q012",
+  "original": "Under the 107% rule, when is a driver eliminated in SQ1 deemed unclassified?",
+  "paraphrase": "what happens if a driver is too slow in the f1 sprint qualifying session"
+ },
+ {
+  "id": "q013",
+  "original": "When does Sprint Qualifying take place relative to FP1?",
+  "paraphrase": "how long after the first practice session is the sprint race qualifying held"
+ },
+ {
+  "id": "q014",
+  "original": "How long is Q1 in Race Qualifying?",
+  "paraphrase": "how many minutes does the first part of f1 qualifying last"
+ },
+ {
+  "id": "q015",
+  "original": "How long is Q3 and how many cars take part?",
+  "paraphrase": "how many minutes is the final qualifying session and how many drivers are in it"
+ },
+ {
+  "id": "q016",
+  "original": "If two drivers set identical lap times in Sprint Qualifying, who gets priority?",
+  "paraphrase": "what happens if f1 drivers tie for pole position in sprint shootout"
+ },
+ {
+  "id": "q017",
+  "original": "What is the maximum time-based duration of the Sprint session?",
+  "paraphrase": "how long can an f1 sprint race last at most"
+ },
+ {
+  "id": "q018",
+  "original": "What is the maximum total duration of the Race if it is suspended?",
+  "paraphrase": "how long can an f1 grand prix last if there is a red flag"
+ },
+ {
+  "id": "q019",
+  "original": "After how many hours of running is the race leader shown the end-of-session signal even if the full distance is not covered?",
+  "paraphrase": "What is the maximum time limit for an F1 race before the checkered flag is waved?"
+ },
+ {
+  "id": "q020",
+  "original": "How are grid positions allocated to drivers carrying 15 or fewer unserved grid penalties for the Race?",
+  "paraphrase": "how do they decide where cars start if drivers have a bunch of penalties?"
+ },
+ {
+  "id": "q021",
+  "original": "By when must a Rain Hazard be declared for the Race?",
+  "paraphrase": "what is the deadline for calling a wet race in f1"
+ },
+ {
+  "id": "q022",
+  "original": "When is a Heat Hazard declared?",
+  "paraphrase": "at what point does f1 announce extreme heat conditions"
+ },
+ {
+  "id": "q023",
+  "original": "If a driver does not use the Driver Cooling System, how is the mass compensated?",
+  "paraphrase": "do they add weight to the car if a driver skips the cooling kit"
+ },
+ {
+  "id": "q024",
+  "original": "When do official meetings take place at an Alternative Format Competition?",
+  "paraphrase": "what time are the mandatory sessions during a sprint race weekend"
+ },
+ {
+  "id": "q025",
+  "original": "When must a car's rear lights be illuminated?",
+  "paraphrase": "when do f1 drivers have to turn on their rain lights"
+ },
+ {
+  "id": "q026",
+  "original": "What does one set of tyres consist of?",
+  "paraphrase": "how many tires come in a single f1 set"
+ },
+ {
+  "id": "q027",
+  "original": "Who allocates sets of tyres to each driver?",
+  "paraphrase": "who decides which tires each f1 driver gets for a race"
+ },
+ {
+  "id": "q028",
+  "original": "What is the rule about the mandatory Q3 tyre set at a Standard Format Competition?",
+  "paraphrase": "how do the tire rules work for the top ten shootout in a normal race weekend?"
+ },
+ {
+  "id": "q029",
+  "original": "At an Alternative Format Competition, when must the first set of dry-weather tyres be returned?",
+  "paraphrase": "when are drivers required to hand back their initial slick tires during an alternative weekend?"
+ },
+ {
+  "id": "q030",
+  "original": "When must cars starting from the pit lane enter the pit lane?",
+  "paraphrase": "what time do drivers have to be in the pits if they are beginning the race there"
+ },
+ {
+  "id": "q031",
+  "original": "What speed restriction applies to drivers when leaving the grid?",
+  "paraphrase": "how fast are f1 cars allowed to go in the pit lane"
+ },
+ {
+  "id": "q032",
+  "original": "Are practice starts allowed during the formation lap?",
+  "paraphrase": "can drivers do practice starts on the way to the grid?"
+ },
+ {
+  "id": "q033",
+  "original": "When is overtaking permitted during the formation lap?",
+  "paraphrase": "can you pass other cars before the race starts?"
+ },
+ {
+  "id": "q034",
+  "original": "Which cars are weighed at the end of Qualifying or Sprint Qualifying?",
+  "paraphrase": "who has to go to the scales after f1 qualifying sessions?"
+ },
+ {
+  "id": "q035",
+  "original": "When must each driver be weighed during a Competition?",
+  "paraphrase": "at what point in the race weekend do f1 drivers have to get on the scales"
+ },
+ {
+  "id": "q036",
+  "original": "What must a Competitor do if a car's survival cell is changed after initial scrutineering?",
+  "paraphrase": "what happens if a team swaps the chassis after the car has already been checked by officials?"
+ },
+ {
+  "id": "q037",
+  "original": "What must happen to the cars within three hours of the end of FP2 at a Standard Format Competition?",
+  "paraphrase": "What do teams have to do with their cars shortly after the second practice session finishes?"
+ },
+ {
+  "id": "q038",
+  "original": "Where must drivers be for the playing of the national anthem?",
+  "paraphrase": "where do f1 drivers have to stand when the anthem plays"
+ },
+ {
+  "id": "q039",
+  "original": "Whose national anthems are played on the podium?",
+  "paraphrase": "what songs do they play when a driver wins a f1 race"
+ },
+ {
+  "id": "q040",
+  "original": "What colour must the podium floor covering be?",
+  "paraphrase": "what color is the rug on the f1 podium"
+ },
+ {
+  "id": "q041",
+  "original": "How many stewards are nominated by the FIA for a Competition?",
+  "paraphrase": "how many officials does the fia pick for each f1 race weekend"
+ },
+ {
+  "id": "q042",
+  "original": "What brake work is permitted under parc fermé conditions?",
+  "paraphrase": "what are teams allowed to do to the brakes when a car is in parc ferme?"
+ },
+ {
+  "id": "q043",
+  "original": "Are Competitors allowed to alter the grip of the track surface?",
+  "paraphrase": "Can F1 drivers change how sticky the asphalt is?"
+ },
+ {
+  "id": "q044",
+  "original": "Who can require a driver to have a medical examination during a Competition?",
+  "paraphrase": "who has the power to force an f1 driver to get a checkup during a race weekend?"
+ },
+ {
+  "id": "q045",
+  "original": "In how many Competitions per Championship may the reduced ERS recharge limit of Article C5.2.10ii apply?",
+  "paraphrase": "how many f1 races can the lower ers battery limit be used in"
+ },
+ {
+  "id": "q046",
+  "original": "Is a driver allowed to receive assistance driving the car?",
+  "paraphrase": "can f1 drivers get help from their team while racing"
+ },
+ {
+  "id": "q047",
+  "original": "Where must pit stops be carried out?",
+  "paraphrase": "where do f1 cars have to go to change tires"
+ },
+ {
+  "id": "q048",
+  "original": "May teams use powered devices to lift a car in the pit lane?",
+  "paraphrase": "are teams allowed to use electric jacks during pit stops?"
+ },
+ {
+  "id": "q049",
+  "original": "How do the regulations define a Promotional Event?",
+  "paraphrase": "what counts as a filming day in f1 rules"
+ },
+ {
+  "id": "q050",
+  "original": "What happens to a classified car that cannot reach parc fermé under its own power?",
+  "paraphrase": "what do they do with an f1 car that finishes a race but can't drive back to the pits by itself?"
+ },
+ {
+  "id": "q051",
+  "original": "May a driver use tyres that were not allocated to them?",
+  "paraphrase": "can f1 drivers put on someone else's tires during a race?"
+ },
+ {
+  "id": "q052",
+  "original": "If Sprint Qualifying cannot take place, how is the Sprint grid defined?",
+  "paraphrase": "what determines the starting order for the sprint race if they cancel the qualifying session?"
+ },
+ {
+  "id": "q053",
+  "original": "What penalty must a driver serve if they cannot serve a 5- or 10-second penalty with a pit stop before the end of the session?",
+  "paraphrase": "what happens if a racer is given a time penalty but doesn't have time to stop in the pits before the race is over?"
+ },
+ {
+  "id": "q054",
+  "original": "What happens if a driver serves a penalty by entering the pit lane after following the Safety Car or a red flag?",
+  "paraphrase": "can you pit to take a penalty during a safety car or red flag period"
+ },
+ {
+  "id": "q055",
+  "original": "What is the minimum mass of the car during Sprint Qualifying and Qualifying?",
+  "paraphrase": "how much does a f1 car have to weigh during qualifying sessions"
+ },
+ {
+  "id": "q056",
+  "original": "What is the minimum mass of the car in sessions other than Sprint Qualifying and Qualifying?",
+  "paraphrase": "how much is an f1 car supposed to weigh during normal races"
+ },
+ {
+  "id": "q057",
+  "original": "What is the maximum permitted wheelbase?",
+  "paraphrase": "how long can an f1 car be"
+ },
+ {
+  "id": "q058",
+  "original": "What is the minimum distance between the planes XA = 0 and XC = 0 (cockpit position)?",
+  "paraphrase": "how far apart are the two cockpit reference lines in f1 car design?"
+ },
+ {
+  "id": "q059",
+  "original": "What is the maximum absolute electrical DC power of the ERS-K?",
+  "paraphrase": "how many kilowatts is the f1 car hybrid motor allowed to use"
+ },
+ {
+  "id": "q060",
+  "original": "How is the ERS-K propulsion power limited below 340 kph when Overtake is not active?",
+  "paraphrase": "why does the car cut power before 340 km/h if the boost button isn't pressed?"
+ },
+ {
+  "id": "q061",
+  "original": "What is the per-lap ERS recharge limit measured at the CU-K HV DC Bus?",
+  "paraphrase": "how many joules can an f1 car recover from the battery per lap"
+ },
+ {
+  "id": "q062",
+  "original": "How are measured fuel mass flow rates converted for compliance checking?",
+  "paraphrase": "how do f1 officials check if teams are following the fuel limit rules"
+ },
+ {
+  "id": "q063",
+  "original": "What is the minimum convex radius of curvature for Engine Cover Aerodynamic Surfaces outboard of Y = 5?",
+  "paraphrase": "how sharp can the curves on the side of an f1 car engine cover be?"
+ },
+ {
+  "id": "q064",
+  "original": "What is the minimum convex radius for the fairing attached to the Secondary Roll Structure?",
+  "paraphrase": "how rounded do the edges on the halo need to be according to f1 rules"
+ },
+ {
+  "id": "q065",
+  "original": "If teams share a wind tunnel, who may use the test results?",
+  "paraphrase": "can f1 teams see each other's wind tunnel data if they share a facility"
+ },
+ {
+  "id": "q066",
+  "original": "How is the plane Z = 0 defined?",
+  "paraphrase": "what does the z equals zero plane mean in f1"
+ },
+ {
+  "id": "q067",
+  "original": "If a part is replaced during the Race or Sprint, what is the mass requirement for the new part?",
+  "paraphrase": "how much should a replacement car component weigh if it gets swapped out mid-race?"
+ },
+ {
+  "id": "q068",
+  "original": "Who establishes the Reference Mass of the driver, and when?",
+  "paraphrase": "who decides how much the f1 driver should weigh and at what point is it measured?"
+ },
+ {
+  "id": "q069",
+  "original": "What grid penalty does a driver receive the first time an additional power unit element is used?",
+  "paraphrase": "how many places back do you move for the first extra engine part you use in f1"
+ },
+ {
+  "id": "q070",
+  "original": "What happens to used ICE, TC and MGU-K elements after the post-race parc fermé?",
+  "paraphrase": "where do the old engine and hybrid parts go once the cars are impounded after a grand prix?"
+ },
+ {
+  "id": "q071",
+  "original": "When are the additional power unit seals removed before the next Competition?",
+  "paraphrase": "at what point do they take off the extra engine tags prior to the upcoming race weekend"
+ },
+ {
+  "id": "q072",
+  "original": "Under what conditions may a driver use an additional unit of each power unit element?",
+  "paraphrase": "how many extra engine parts are allowed per season before getting a penalty"
+ },
+ {
+  "id": "q073",
+  "original": "How long is the mandatory summer shutdown if two consecutive Events are separated by only 17 days?",
+  "paraphrase": "How many weeks do F1 teams have to close down during the summer break if there's only a 17-day gap between races?"
+ },
+ {
+  "id": "q074",
+  "original": "When does the winter shutdown period for PU manufacturers start and how long is it?",
+  "paraphrase": "when do f1 engine makers have to stop working during the winter and how many days does it last?"
+ },
+ {
+  "id": "q075",
+  "original": "How is power unit usage assessed if a driver is replaced during the Championship?",
+  "paraphrase": "what happens to engine penalties if a team changes their driver mid-season?"
+ },
+ {
+  "id": "q076",
+  "original": "What is a Single-Cylinder Dynamometer?",
+  "paraphrase": "what does a single cylinder dyno do in f1"
+ },
+ {
+  "id": "q077",
+  "original": "Can a breach of the PU cost cap lead to a points deduction?",
+  "paraphrase": "will f1 teams lose points for going over the engine budget limit?"
+ },
+ {
+  "id": "q078",
+  "original": "How many exhaust sets is each driver permitted to use?",
+  "paraphrase": "what is the limit on how many exhaust systems a driver can have for the season"
+ },
+ {
+  "id": "q079",
+  "original": "What is the Cost Cap for an F1 team when 24 or fewer Competitions take place?",
+  "paraphrase": "how much money are f1 teams allowed to spend if there are 24 races or less?"
+ },
+ {
+  "id": "q080",
+  "original": "When do the Financial Regulations come into force?",
+  "paraphrase": "when did f1 start using a budget cap"
+ },
+ {
+  "id": "q081",
+  "original": "Who must sign the Declarations accompanying an F1 Team's Reporting Documentation?",
+  "paraphrase": "who has to authorize the official paperwork submitted by a formula 1 team?"
+ },
+ {
+  "id": "q082",
+  "original": "What breach does a team commit by failing to comply with an information request from the Cost Cap Administration?",
+  "paraphrase": "what happens if an f1 team ignores a budget cap audit request"
+ },
+ {
+  "id": "q083",
+  "original": "What sanction is mandatory when the Cost Cap Adjudication Panel finds a Material Overspend Breach?",
+  "paraphrase": "what is the required penalty if an f1 team breaks the budget limit?"
+ },
+ {
+  "id": "q084",
+  "original": "How can a Minor Overspend Breach be settled without a full hearing?",
+  "paraphrase": "what happens if an f1 team goes slightly over the budget cap and wants to avoid a trial"
+ },
+ {
+  "id": "q085",
+  "original": "Is the cost of FIA homologated fuel included in a team's Relevant Costs under the Cost Cap?",
+  "paraphrase": "does f1 fuel count towards the team budget limit"
+ },
+ {
+  "id": "q086",
+  "original": "Are sustainable aviation fuel certificates excluded from the Cost Cap?",
+  "paraphrase": "does the f1 budget cap count spending on eco-friendly jet fuel"
+ },
+ {
+  "id": "q087",
+  "original": "What do the Power Unit Financial Regulations define?",
+  "paraphrase": "what are the spending rules for f1 engines"
+ },
+ {
+  "id": "q088",
+  "original": "Can a PU manufacturer's cost cap itself be reduced as a sanction?",
+  "paraphrase": "can f1 engine makers have their spending limit cut as a penalty"
+ },
+ {
+  "id": "q089",
+  "original": "When is a PU manufacturer's Unused Cost Cap Amount equal to zero?",
+  "paraphrase": "at what point does an engine maker have no leftover budget allowance?"
+ },
+ {
+  "id": "q090",
+  "original": "What deposit must accompany a protest?",
+  "paraphrase": "how much money do you have to pay to file a formal complaint in f1"
+ },
+ {
+  "id": "q091",
+  "original": "How are Petitions for Review made?",
+  "paraphrase": "how do f1 teams ask for a penalty to be re-examined"
+ },
+ {
+  "id": "q092",
+  "original": "What current limits apply when charging an Energy Store outside a test bench?",
+  "paraphrase": "are there rules for how much you can charge an f1 battery away from the factory?"
+ },
+ {
+  "id": "q093",
+  "original": "What defines an ERS Test Bench?",
+  "paraphrase": "how does an f1 energy recovery system testing machine work"
+ },
+ {
+  "id": "q094",
+  "original": "How many connecting rod bearing journals may the crankshaft have?",
+  "paraphrase": "what is the maximum number of rod journals allowed on an f1 crankshaft"
+ },
+ {
+  "id": "q095",
+  "original": "What is the maximum MGU-K mechanical torque?",
+  "paraphrase": "how much power does the mguk produce in nm"
+ },
+ {
+  "id": "q096",
+  "original": "From what car speed may the MGU-K be used during a standing start?",
+  "paraphrase": "at what speed does the hybrid power kick in when starting a race"
+ },
+ {
+  "id": "q097",
+  "original": "What is the maximum geometric compression ratio of any cylinder?",
+  "paraphrase": "what is the highest allowed engine compression limit in f1"
+ },
+ {
+  "id": "q098",
+  "original": "What is the mandated cylinder bore spacing?",
+  "paraphrase": "how far apart are the cylinders in an f1 engine"
+ },
+ {
+  "id": "q099",
+  "original": "Where must the crankshaft centre line lie?",
+  "paraphrase": "how high does the engine crankshaft have to be in f1 cars"
+ },
+ {
+  "id": "q100",
+  "original": "What materials may pistons be made from?",
+  "paraphrase": "what are f1 engine pistons usually built out of"
+ },
+ {
+  "id": "q101",
+  "original": "How many cylinder liners are permitted per cylinder bore?",
+  "paraphrase": "how many liners can you put in one f1 engine cylinder"
+ },
+ {
+  "id": "q102",
+  "original": "Where must exhaust outlets exit the cylinder head?",
+  "paraphrase": "where are the exhaust ports located on an f1 engine"
+ }
+]
