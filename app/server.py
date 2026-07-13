@@ -184,6 +184,27 @@ def rerank(query, cands, top_n):
     ranked = sorted(zip(cands, scores), key=lambda x: -x[1])[:top_n]
     return [{**c, "rerank_score": float(s)} for c, s in ranked]
 
+REFUSAL_MARK = "can't find this in the provided regulations"
+RESCUE_THRESHOLD = 0.0     # MiniLM rerank logits: good hits score 3-9,
+                           # misses score negative. Below this → try a rescue.
+
+def rescue_rewrite(question):
+    """Rewrite a casual question into regulation terminology (fast model).
+    Fires ONLY when first-pass retrieval looks like a miss — the paraphrase
+    eval showed natural phrasing costs ~38 points of hit rate, and this is
+    the recovery path for exactly those queries."""
+    try:
+        text, _ = gemini_generate(
+            "You translate casual Formula 1 questions into FIA regulation terminology.",
+            f"Casual question: {question}\n\nRewrite it using the formal vocabulary an "
+            "FIA regulation would use (e.g. 'how heavy' → 'minimum mass', 'team' → "
+            "'Competitor', 'race weekend' → 'Competition'). Reply with ONLY the "
+            "rewritten question.",
+            200, chain=["gemini-3.1-flash-lite", "gemini-2.5-flash"])
+        return text.split("\n")[0].strip() or None
+    except RuntimeError:
+        return None
+
 def condense(question, history):
     """Rewrite a follow-up into a standalone question using recent turns.
     Without this, retrieval for "and in a sprint?" matches nothing useful."""
@@ -209,13 +230,44 @@ def build_user_message(question, context):
             + f"\n\n---\n\nQuestion: {question}")
 
 def retrieve(question, top_k):
-    """Stage 1+2 with timings. Returns (context, timings_dict)."""
+    """Stage 1+2 with timings, plus always-on multi-query expansion.
+
+    Users phrase questions in fan-speak; the corpus speaks regulation-ese —
+    the paraphrase eval measured a 38-point hit-rate gap between the two. So:
+    while first-pass retrieval runs, a parallel thread rewrites the question
+    into regulation terminology; both phrasings retrieve candidates, and the
+    union is reranked with each chunk scored against BOTH wordings (max).
+    A threshold-triggered version was tried first and failed — near-miss
+    chunks score *positive* (they're on-topic, just answerless), so a "only
+    rescue when scores look bad" heuristic never fired when it mattered."""
+    import threading
     t0 = time.time()
-    cands = hybrid_search(question, CONFIG["top_k_retrieval"])
+    rewritten = [None]
+    th = None
+    if HAS_GEMINI:                                     # rewrite in parallel — ~free
+        th = threading.Thread(target=lambda: rewritten.__setitem__(0, rescue_rewrite(question)))
+        th.start()
+    cands = {c["chunk_id"]: c for c in hybrid_search(question, CONFIG["top_k_retrieval"])}
+    if th:
+        th.join(timeout=6)                             # rewrite is ~0.8 s; cap it
+    expanded = False
+    rw = rewritten[0]
+    if rw and rw.lower() != question.lower():
+        for c in hybrid_search(rw, CONFIG["top_k_retrieval"]):
+            cands.setdefault(c["chunk_id"], c)         # union of both candidate sets
+        expanded = True
+    cand_list = list(cands.values())
     t1 = time.time()
-    context = rerank(question, cands, top_k)
+    # Rerank against both phrasings; a chunk is as relevant as its BEST match.
+    scores = reranker.predict([(question, c["text"]) for c in cand_list])
+    if expanded:
+        scores2 = reranker.predict([(rw, c["text"]) for c in cand_list])
+        scores = [max(a, b) for a, b in zip(scores, scores2)]
+    ranked = sorted(zip(cand_list, scores), key=lambda x: -x[1])[:top_k]
+    context = [{**c, "rerank_score": float(sc)} for c, sc in ranked]
     t2 = time.time()
-    return context, {"retrieve_ms": int((t1 - t0) * 1000),
+    return context, {"expanded": expanded, "rewrite": rw if expanded else None,
+                     "retrieve_ms": int((t1 - t0) * 1000),
                      "rerank_ms": int((t2 - t1) * 1000)}
 
 def sources_json(context):
@@ -273,7 +325,9 @@ def query():
               "answer": answer, "model": model, "timings": timings,
               "note": None if HAS_GEMINI else "set GOOGLE_API_KEY to enable generated answers",
               "sources": sources_json(context)}
-    if not history and answer:
+    # Cache only real answers: a cached refusal would keep refusing even
+    # after quota recovery or an index improvement — observed live.
+    if not history and answer and REFUSAL_MARK not in answer.lower():
         _cache_put(key, result)
     return jsonify(result)
 
