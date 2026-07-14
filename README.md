@@ -147,7 +147,7 @@ flowchart LR
 ├── eval/
 │   ├── eval_set.json           ← 102 answerable + 17 unanswerable questions
 │   ├── experiment_results.json / results_table.md
-├── data/raw/                   ← the eight FIA regulation PDFs
+├── data/raw/                   ← download_regulations.sh (PDFs are © FIA, not committed)
 ├── data/processed/             ← pages.json, chunks_{512,256}.json
 ├── config.json                 ← every knob in one place
 ├── JOURNEY.md                  ← the build journal
@@ -161,6 +161,7 @@ flowchart LR
 pip install -r requirements.txt
 
 # Build the pipeline (each notebook is also readable as a chapter):
+bash data/raw/download_regulations.sh      # fetch the © FIA PDFs (notebook 01 only)
 jupyter nbconvert --to notebook --execute --inplace notebooks/01_ingestion.ipynb
 jupyter nbconvert --to notebook --execute --inplace notebooks/02_indexing.ipynb
 

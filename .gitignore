@@ -23,3 +23,6 @@ PRESENTING.md
 # stray files from an unrelated project (do not track)
 vm_simulator.py
 tlb_performance.png
+
+# © FIA regulation PDFs — not redistributed; fetch with data/raw/download_regulations.sh
+data/raw/*.pdf
